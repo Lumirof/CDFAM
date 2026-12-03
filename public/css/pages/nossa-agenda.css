@@ -1,0 +1,150 @@
+.agenda {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 20px;
+  align-items: start;
+}
+
+.calendario,
+.eventos {
+  background: var(--branco);
+  border: 1px solid #e3e6ea;
+  border-radius: 12px;
+}
+.calendario { padding: 14px 16px 16px; }
+
+.calendario__topo { display: flex; justify-content: center; align-items: center; gap: 22px; margin-bottom: 12px; }
+.calendario__topo h2 { font-size: 20px; font-weight: 400; min-width: 210px; text-align: center; }
+
+.seta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--texto);
+  cursor: pointer;
+  transition: background-color .2s ease;
+}
+.seta:hover { background: #e8f7fc; }
+.seta:disabled { opacity: .35; cursor: default; }
+.seta--pequena { width: 24px; height: 24px; }
+.seta--pequena .material-symbols-outlined { font-size: 20px; }
+
+.calendario__grade {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  padding: 4px;
+  background: #dcdcdc;
+}
+
+.dia-semana {
+  background: var(--branco);
+  text-align: center;
+  font-size: 11px;
+  padding: 6px 0;
+}
+
+.dia {
+  position: relative;
+  min-height: 70px;
+  padding: 6px 7px 16px;
+  background: var(--branco);
+  border: 0;
+  font: inherit;
+  font-size: 11px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  transition: background-color .15s ease;
+}
+button.dia:hover { background: #f1fafd; }
+.dia--fora { background: #ebebeb; color: var(--texto); cursor: default; }
+.dia--hoje .dia__num { color: var(--azul-escuro); font-weight: 700; }
+.dia--selecionado { outline: 3px solid #58b3f5; outline-offset: -3px; }
+
+.dia__evento {
+  display: block;
+  width: 100%;
+  padding: 3px 5px;
+  background: var(--azul);
+  color: var(--branco);
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.25;
+  border-radius: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clam: 2;
+  -webkit-box-orient: vertical;
+} 
+.dia__ponto {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 7px;
+  height: 7px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: #444;
+}
+
+.legenda { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 10px; }
+.bolinha { width: 12px; height: 12px; border-radius: 50%; background: #444; }
+
+.eventos { padding: 14px 10px 12px; }
+.eventos__topo { display: flex; justify-content: space-between; align-items: flex-start; padding: 0 6px 10px; border-bottom: 1px solid #e3e6ea; margin-bottom: 8px; }
+.eventos__topo h2 { font-size: 13px; font-weight: 400; }
+.eventos__topo p { font-size: 10px; color: var(--cinza-texto); margin-top: 6px; }
+.eventos__setas { display: flex; gap: 6px; }
+
+.eventos__lista { display: grid; gap: 8px; max-height: 420px; overflow-y: auto; padding: 2px; }
+
+.evento {
+  border: 1px solid #d5d8dc;
+  border-radius: 6px;
+  padding: 8px 10px 9px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .08);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.evento:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0, 0, 0, .15); }
+.evento__hora {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px 1px 4px;
+  background: #e3e3e3;
+  border-radius: 10px;
+  font-size: 9px;
+}
+.evento__hora .material-symbols-outlined { font-size: 12px; }
+.evento__titulo { font-size: 13px; margin: 4px 0 6px; }
+.evento__local { display: flex; align-items: center; gap: 4px; font-size: 10px; color: var(--cinza-texto); }
+.evento__local .material-symbols-outlined { font-size: 13px; }
+
+.vazio { font-size: 12px; color: var(--cinza-texto); padding: 14px 6px; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .seta, .dia, .evento { transition: none; }
+  .evento:hover { transform: none; }
+}
+
+@media (max-width: 900px) {
+  .agenda { grid-template-columns: 1fr; }
+  .eventos__lista { max-height: none; }
+}
+@media (max-width: 640px) {
+  .calendario { padding: 10px; }
+  .calendario__topo h2 { font-size: 16px; min-width: 0; }
+  .calendario__grade { gap: 2px; padding: 2px; }
+  .dia { min-height: 46px; padding: 4px; }
+  .dia__evento { display: none; }
+  .dia-semana { font-size: 9px; }
+}

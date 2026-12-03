@@ -14,7 +14,7 @@ async function listarPublicos(modalidade) {
          FROM atividade_estagio
          WHERE ativa = TRUE
          ${filtro}
-         ORDER BY modalidade ASC, ordem ASC, curso ASC`,
+         ORDER BY modalidade ASC, ordem ASC, origem ASC, nome ASC`,
         parametros
     );
     return linhas;
