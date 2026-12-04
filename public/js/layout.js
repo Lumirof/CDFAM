@@ -7,8 +7,8 @@ document.addEventListener('DOMContentLoaded', () => {
         cabecalho.innerHTML = `
             <header class="topo">
                 <div class="topo__barra">
-                    <a href="/index.html" class="logo" aria-label="CDFAM - Início">
-                        <img src="/../assets/CDFAMLOGO.svg" alt="CDFAM">
+                    <a href="../pages/index.html" class="logo" aria-label="CDFAM - Início">
+                        <img src="../assets/CDFAMLOGO.svg" alt="CDFAM">
                     </a>
 
                     <a href="../admin/pages/login.html" class="usuario" aria-label="Minha conta">
@@ -19,12 +19,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
 
                 <nav class="menu" aria-label="Principal">
-                    <a href="/pages/noticias.html">Notícias</a>
-                    <a href="/pages/solicitacao-atividades.html">
+                    <a href="../pages/noticias.html">Notícias</a>
+                    <a href="../pages/solicitacao-atividades.html">
                         Solicitações e Atividades
                     </a>
-                    <a href="/pages/servicos.html">Serviços</a>
-                    <a href="/pages/nossa-agenda.html">Nossa Agenda</a>
+                    <a href="../pages/servicos.html">Serviços</a>
+                    <a href="../pages/nossa-agenda.html">Nossa Agenda</a>
                 </nav>
             </header>
         `;
