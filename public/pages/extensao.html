@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Notícias – CDFAM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/pages/fluxo.css">
+</head>
+
+<body>
+    <div id="layout-cabecalho"></div>
+
+    <main class="conteudo">
+        <h1>Extensão</h1>
+
+        <p class="intro">A extensão universitária é a promoção de ações junto a comunidade no intuito de compartilhar o
+            conhecimento adquirido através do ensino e da pesquisa, de modo articulado com as demandas da comunidade
+            onde está inserida, a fim de interagir e transformar a realidade social. É através da extensão que a
+            universidade coloca em prática a sua função social, levando em conta os saberes e fazeres populares e
+            buscando promover o desenvolvimento social, a garantia de valores democráticos de igualdade de direitos, o
+            respeito à pessoa e a sustentabilidade ambiental e social.</p>
+
+        <div class="abas" role="tablist">
+            <a href="#como-solicitar" class="aba aba--ativa" role="tab">Como solicitar</a>
+            <a href="#acoes" class="aba" role="tab">Ações de extensão</a>
+        </div>
+
+        <section id="como-solicitar" class="bloco">
+            <div class="passos">
+                <div class="passo">Passo 1<br>Preencher o formulário com os dados da ação</div>
+                <div class="passo">Passo 2<br>Solicitar sala, se necessário</div>
+                <div class="passo">Passo 3<br>Enviar a solicitação por e-mail</div>
+            </div>
+
+            <article class="etapa cor-verde">
+                <header><span class="etapa__num">1</span>
+                    <h3>Cadastro da ação</h3>
+                </header>
+                <p>Preencha o <a href="https://forms.gle/F3PibsKaPqa9QGnW6" target="_blank" rel="noopener">formulário de cadastro</a> com os dados da sua ação.</p>
+            </article>
+
+            <article class="etapa cor-roxo">
+                <header><span class="etapa__num">2</span>
+                    <h3>Reserva da sala</h3>
+                </header>
+                <p>Caso a ação de extensão exija um espaço físico específico na unidade (ex.: consultório, auditório, dentre outros), preencha o <a href="https://forms.gle/cKZB7uH2JK2UWQwH6" target="_blank" rel="noopener">formulário de solicitação de salas</a>.</p>
+            </article>
+
+            <article class="etapa cor-azul">
+                <header><span class="etapa__num">3</span>
+                    <h3>Formalização por E-mail</h3>
+                </header>
+                <p>Envie para o e-mail <a href="mailto:cdfam.prex@ufc.br">cdfam.prex@ufc.br</a> a solicitação para realização da ação, anexando o formulário de cadastramento e o código da ação.</p>
+                <p>A apreciação da solicitação será realizada com base na viabilidade e na disponibilidade da estrutura física para realização da atividade, e o deferimento ou indeferimento será comunicado por e-mail.</p>
+            </article>
+        </section>
+
+        <section id="acoes" class="bloco">
+            <h2>Ações de extensão desenvolvidas na CDFAM/PREX</h2>
+            
+            <div id="lista-acoes-extensao">
+                <p>Carregando ações de extensão...</p>
+            </div>
+        </section>
+
+        <section class="faq" aria-label="Perguntas frequentes">
+            <h2 class="faq__titulo">FAQ</h2>
+            <details>
+                <summary>Pergunta</summary>
+                <p>Resposta de exemplo. Substitua pelo texto real.</p>
+            </details>
+            <details>
+                <summary>Pergunta</summary>
+                <p>Resposta de exemplo. Substitua pelo texto real.</p>
+            </details>
+            <details>
+                <summary>Pergunta</summary>
+                <p>Resposta de exemplo. Substitua pelo texto real.</p>
+            </details>
+            <details>
+                <summary>Pergunta</summary>
+                <p>Resposta de exemplo. Substitua pelo texto real.</p>
+            </details>
+        </section>
+    </main>
+
+    <div id="layout-rodape"></div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/layout.js"></script>
+    <script src="../js/abas.js"></script>
+    <script src="../js/pages/extensao.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,35 @@
+.intro { font-size: 12px; line-height: 1.35; margin-bottom: 22px; }
+
+.abas {
+  display: flex;
+  gap: 34px;
+  border-bottom: 1px solid #555;
+  margin-bottom: 36px;
+}
+.aba { font-size: 14px; padding: 4px 22px 8px 0; margin-bottom: -1px; }
+.aba--ativa { border-bottom: 3px solid var(--azul); padding-right: 36px; }
+
+.secao { margin-bottom: 40px; }
+
+.secao h2 {
+  text-align: center;
+  color: var(--azul);
+  font-size: 22px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.secao h3 {
+  text-align: center;
+  font-size: 19px;
+  font-weight: 400;
+  margin: 0 auto 22px;
+  max-width: 600px;
+}
+
+.secao p { font-size: 12px; line-height: 1.4; }
+
+@media (max-width: 640px) {
+  .secao h3 { font-size: 16px; }
+}
