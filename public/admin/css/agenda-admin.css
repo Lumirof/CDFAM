@@ -1,0 +1,110 @@
+/*
+ * Estilos exclusivos da agenda do ADMIN (admin/pages/agenda.html).
+ * Vêm DEPOIS de css/global.css e css/pages/nossa-agenda.css, que dão a base do calendário.
+ */
+
+/* ===== Botão "Editar" (liga/desliga o modo edição) ===== */
+.agenda-barra { display: flex; justify-content: flex-end; margin: -8px 0 10px; }
+
+.botao-editar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--azul);
+  color: var(--branco);
+  padding: 3px 10px;
+  font: 600 10px "Inter", Arial, sans-serif;
+  cursor: pointer;
+  transition: background-color .2s ease;
+}
+.botao-editar:hover { background: var(--azul-escuro); }
+.botao-editar .material-symbols-outlined { font-size: 12px; }
+
+/* ===== Cards de evento no modo edição ===== */
+.evento__acoes { display: none; }
+.modo-edicao .evento__acoes { display: flex; justify-content: flex-end; gap: 6px; margin-top: 8px; }
+
+.evento__acao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  overflow: hidden;
+  line-height: 1;
+  border: 1px solid var(--azul);
+  border-radius: 50%;
+  background: var(--branco);
+  color: var(--azul-escuro);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color .2s ease, color .2s ease;
+}
+.evento__acao:hover { background: var(--azul); color: var(--branco); }
+.evento__acao .material-symbols-outlined { font-size: 15px; }
+
+/* ===== Adicionar novo ===== */
+.agenda-novo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  margin: 44px auto 8px;
+  color: var(--texto);
+  font-size: 14px;
+  text-decoration: none;
+}
+.agenda-novo__icone {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--azul);
+  color: var(--branco);
+  font-size: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color .2s ease, transform .2s ease;
+}
+.agenda-novo:hover .agenda-novo__icone { background: var(--azul-escuro); transform: scale(1.08); }
+
+.mensagem-agenda { min-height: 18px; text-align: center; font-size: 13px; color: #b42318; }
+
+/* ===== Pop-up de confirmação (arquivar) ===== */
+.botao-admin {
+  border: 1px solid var(--azul);
+  background: var(--fundo);
+  color: var(--azul-escuro);
+  border-radius: 6px;
+  padding: 5px 20px;
+  font: 600 12px "Inter", Arial, sans-serif;
+  cursor: pointer;
+}
+.botao-admin:hover { background: var(--azul); color: var(--branco); }
+.botao-admin--cheio { background: var(--azul); color: var(--branco); }
+.botao-admin--cheio:hover { background: var(--azul-escuro); }
+.botao-admin:disabled { opacity: .6; cursor: wait; }
+
+.modal-confirmar {
+  border: 0;
+  border-radius: 12px;
+  padding: 22px 24px;
+  width: min(360px, calc(100vw - 32px));
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+  margin: auto;
+}
+.modal-confirmar::backdrop { background: rgba(0, 0, 0, .45); }
+.modal-confirmar h2 { font-size: 18px; font-weight: 600; margin-bottom: 10px; }
+.modal-confirmar p { font-size: 13px; line-height: 1.45; color: var(--texto); }
+.modal-confirmar__acoes { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+
+/* ===== Formulário de evento (novo-evento / editar-evento) ===== */
+.linha-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.campo-form--marcar label { display: flex; align-items: center; gap: 8px; cursor: pointer; margin: 0; }
+.campo-form--marcar input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--azul); }
+.campo-form input:disabled { background: #f0f0f0; color: #888; cursor: not-allowed; }
+@media (max-width: 560px) { .linha-form { grid-template-columns: 1fr; gap: 0; } }
