@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <img src="../assets/CDFAMLOGO.svg" alt="CDFAM">
                     </a>
 
-                    <a href="../admin/pages/login.html" class="usuario" aria-label="Minha conta">
+                    <a href="../../admin/login.html" class="usuario" aria-label="Minha conta">
                         <span class="material-symbols-outlined" aria-hidden="true">
                             account_circle
                         </span>
