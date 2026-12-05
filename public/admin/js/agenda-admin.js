@@ -61,7 +61,7 @@
     }
 
     function irParaLogin() {
-        window.location.replace('/admin/pages/login.html');
+        window.location.replace('/admin/login.html');
     }
 
     /* ---------- dados ---------- */

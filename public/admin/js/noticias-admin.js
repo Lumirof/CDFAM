@@ -68,7 +68,7 @@
     /* ---------- login ---------- */
 
     function irParaLogin() {
-        window.location.replace('/admin/pages/login.html');
+        window.location.replace('/admin/login.html');
     }
 
     // Só entra quem tem token de um administrador ativo (confere no servidor).

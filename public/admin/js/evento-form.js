@@ -5,7 +5,7 @@
  * Ao salvar volta para a agenda (admin/pages/agenda.html) já no dia do evento.
  */
 const token = localStorage.getItem('token');
-if (!token) window.location.replace('/admin/pages/login.html');
+if (!token) window.location.replace('/admin/login.html');
 
 const form = document.getElementById('form-evento');
 const mensagem = document.getElementById('mensagem-form');

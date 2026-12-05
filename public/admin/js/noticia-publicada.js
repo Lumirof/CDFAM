@@ -2,7 +2,7 @@
 // URL esperada: /admin/pages/noticia-publicada.html?id=12&status=publicada  (ou status=rascunho)
 
 if (!localStorage.getItem('token')) {
-    window.location.replace('/admin/pages/login.html');
+    window.location.replace('/admin/login.html');
 }
 
 const parametros = new URLSearchParams(window.location.search);

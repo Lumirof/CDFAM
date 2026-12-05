@@ -5,7 +5,7 @@
  *                           que já existe; é por aqui que rascunhos e arquivadas voltam a ser publicados.
  */
 const token = localStorage.getItem('token');
-if (!token) window.location.replace('/admin/pages/login.html');
+if (!token) window.location.replace('/admin/login.html');
 
 const form = document.getElementById('form-noticia');
 const mensagem = document.getElementById('mensagem-form');

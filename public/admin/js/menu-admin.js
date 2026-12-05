@@ -51,6 +51,6 @@ document.addEventListener('DOMContentLoaded', () => {
     sair.addEventListener('click', () => {
         localStorage.removeItem('token');
         localStorage.removeItem('administrador');
-        window.location.href = '/index.html';
+        window.location.href = '/pages/index.html';
     });
 });
