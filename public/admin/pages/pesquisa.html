@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Pesquisas e Artigos (Administração) – CDFAM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
+    <link rel="stylesheet" href="../../css/global.css">
+    <link rel="stylesheet" href="../../css/pages/fluxo.css">
+    <link rel="stylesheet" href="../css/pesquisa.css">
+
+    <script>
+        if (!localStorage.getItem('token')) {
+            sessionStorage.setItem('depoisDoLogin', location.pathname);
+            location.replace('/admin/pages/login.html');
+        }
+    </script>
+</head>
+
+<body>
+    <div id="layout-cabecalho"></div>
+
+    <main class="conteudo">
+        <div class="titulo-admin">
+            <h1>Pesquisas e Artigos</h1>
+        </div>
+
+        <p class="intro">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+            labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+            aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum
+            dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia
+            deserunt mollit anim id est laborum.</p>
+
+        <div class="abas" role="tablist">
+            <a href="#pesquisas" class="aba aba--ativa" role="tab">Pesquisas</a>
+            <a href="#artigos" class="aba" role="tab">Artigos científicos</a>
+        </div>
+
+        <section id="pesquisas" class="bloco">
+            <h2>Pesquisas</h2>
+            <h3 class="subtitulo">Programas de Pós-graduação que desenvolvem pesquisas na CDFAM/PREX/UFC</h3>
+            <div class="programas" id="lista-programas" aria-live="polite"></div>
+        </section>
+
+        <section id="artigos" class="bloco">
+            <h2>Artigos científicos</h2>
+            <h3 class="subtitulo">Fruto das pesquisas desenvolvidas na CDFAM</h3>
+            <div class="artigos" id="lista-artigos" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <div id="layout-rodape"></div>
+
+    <div class="aviso" id="aviso" role="status" aria-live="polite" hidden></div>
+
+    <dialog class="modal" id="modal-programa" aria-labelledby="titulo-modal-programa">
+        <form id="form-programa" novalidate>
+            <h2 id="titulo-modal-programa">
+                <span class="modal__titulo-texto">Adicionar programa</span>
+                <span class="material-symbols-outlined modal__lapis" aria-hidden="true" hidden>edit</span>
+            </h2>
+            <label class="campo-form">Nome do programa
+                <input type="text" name="programa" maxlength="200" required>
+            </label>
+            <label class="campo-form">Instituição
+                <input type="text" name="unidade" maxlength="200" placeholder="Ex.: DEFisio / FAMED / UFC" required>
+            </label>
+            <p class="erro-campo" role="alert"></p>
+            <hr class="modal__linha">
+            <div class="modal__acoes">
+                <button type="button" class="btn btn--contorno" data-fechar>Cancelar</button>
+                <button type="submit" class="btn btn--cheio">Salvar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="modal modal--artigo" id="modal-artigo" aria-labelledby="titulo-modal-artigo">
+        <form id="form-artigo" novalidate>
+            <h2 id="titulo-modal-artigo">
+                <span class="modal__titulo-texto">Adicionar artigo</span>
+                <span class="material-symbols-outlined modal__lapis" aria-hidden="true" hidden>edit</span>
+            </h2>
+            <div class="linha-form">
+                <label class="campo-form campo-form--ano">Ano
+                    <input type="number" name="ano" min="1900" max="2100" step="1" placeholder="2022" required>
+                </label>
+                <label class="campo-form">Título
+                    <input type="text" name="titulo" maxlength="400" required>
+                </label>
+            </div>
+            <label class="campo-form">Referência
+                <input type="text" name="referencia_completa" maxlength="650"
+                    placeholder="Autores · Periódico. Ano; volume: páginas" required>
+            </label>
+            <label class="campo-form">Link do artigo
+                <input type="url" name="link" maxlength="500" placeholder="https://link" required>
+            </label>
+            <p class="erro-campo" role="alert"></p>
+            <hr class="modal__linha">
+            <div class="modal__acoes">
+                <button type="button" class="btn btn--contorno" data-fechar>Cancelar</button>
+                <button type="submit" class="btn btn--cheio">Salvar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="modal modal--estreito" id="modal-excluir" aria-labelledby="titulo-modal-excluir">
+        <form method="dialog" id="form-excluir">
+            <h2 id="titulo-modal-excluir">Excluir item?</h2>
+            <p id="texto-excluir"></p>
+            <div class="modal__acoes">
+                <button type="button" class="btn btn--contorno" data-fechar>Cancelar</button>
+                <button type="submit" class="btn btn--perigo">Excluir</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script src="../../js/api.js"></script>
+    <script src="../../js/layout.js"></script>
+    <script src="../../js/abas.js"></script>
+    <script src="../js/pesquisa.js"></script>
+</body>
+
+</html>

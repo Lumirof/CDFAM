@@ -16,6 +16,8 @@ const extensionShiftRoutes = require('./extensionShiftRoutes');
 const nossaAgendaRoutes = require('./nossaAgendaRoutes');
 const bloqueioAgendaRoutes = require('./bloqueioAgendaRoutes');
 const noticeImageRoutes = require('./noticeImageRoutes');
+const researchProgramRoutes = require('./researchProgramRoutes');
+const researchArticleRoutes = require('./researchArticleRoutes');
 
 const auth = require('../middlewares/auth');
 
@@ -34,6 +36,8 @@ router.use('/extensao', extensionRoutes.publicas);
 router.use('/mapa-agendamento', nossaAgendaRoutes.publicas);
 router.use('/agenda-bloqueada', bloqueioAgendaRoutes.publicas);
 router.use('/noticia-imagem', noticeImageRoutes.publicas);
+router.use('/pesquisa-programas', researchProgramRoutes.publicas);
+router.use('/pesquisa-artigos', researchArticleRoutes.publicas);
 router.use('/auth', authRoutes);
 router.use('/admin/noticias', auth, noticiaRoutes.admin);
 router.use('/admin/administradores', auth, adminRoutes);
@@ -52,5 +56,7 @@ router.use('/admin', auth, extensionShiftRoutes.admin);
 router.use('/admin/mapas-agendamento', auth, nossaAgendaRoutes.admin);
 router.use('/admin/agenda-bloqueada', auth, bloqueioAgendaRoutes.admin);
 router.use('/admin/noticia-imagem', auth, noticeImageRoutes.admin);
+router.use('/admin/pesquisa-programas', auth, researchProgramRoutes.admin);
+router.use('/admin/pesquisa-artigos', auth, researchArticleRoutes.admin);
 
 module.exports = router;
