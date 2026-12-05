@@ -128,6 +128,9 @@ button.dia:hover { background: #f1fafd; }
 .evento__titulo { font-size: 13px; margin: 4px 0 6px; }
 .evento__local { display: flex; align-items: center; gap: 4px; font-size: 10px; color: var(--cinza-texto); }
 .evento__local .material-symbols-outlined { font-size: 13px; }
+.evento__descricao, .evento__publico, .evento__observacao {
+    display: none;
+}
 
 .vazio { font-size: 12px; color: var(--cinza-texto); padding: 14px 6px; text-align: center; }
 
