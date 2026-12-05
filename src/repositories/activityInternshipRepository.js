@@ -1,5 +1,15 @@
 const pool = require('../config/database');
 
+
+const CAMPOS = `id,
+                modalidade,
+                origem AS curso,
+                nome AS descricao,
+                ordem,
+                ativa,
+                atualizado_em,
+                atualizado_por`;
+
 async function listarPublicos(modalidade) {
     const parametros = [];
     let filtro = '';
@@ -30,10 +40,10 @@ async function listarAdmin(modalidade) {
     }
 
     const [linhas] = await pool.query(
-        `SELECT *
+        `SELECT ${CAMPOS}
          FROM atividade_estagio
          ${filtro}
-         ORDER BY modalidade ASC, ordem ASC, curso ASC`,
+         ORDER BY modalidade ASC, ordem ASC, origem ASC`,
         parametros
     );
     return linhas;
@@ -41,7 +51,7 @@ async function listarAdmin(modalidade) {
 
 async function buscarPorId(id) {
     const [linhas] = await pool.query(
-        `SELECT *
+        `SELECT ${CAMPOS}
          FROM atividade_estagio
          WHERE id = ?
          LIMIT 1`,
@@ -54,8 +64,8 @@ async function criar(dados) {
     const [resultado] = await pool.query(
         `INSERT INTO atividade_estagio (
             modalidade,
-            curso,
-            descricao,
+            origem,
+            nome,
             ordem,
             atualizado_por
         ) VALUES (?, ?, ?, ?, ?)`,
@@ -74,8 +84,8 @@ async function atualizar(id, dados) {
     await pool.query(
         `UPDATE atividade_estagio
          SET modalidade = ?,
-             curso = ?,
-             descricao = ?,
+             origem = ?,
+             nome = ?,
              ordem = ?,
              atualizado_por = ?
          WHERE id = ?`,
