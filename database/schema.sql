@@ -226,3 +226,26 @@ CREATE TABLE acao_extensao_turno (
   UNIQUE (acao_id, dia_semana, turno),
   CHECK (dia_semana BETWEEN 0 AND 6)
 );
+
+CREATE TABLE programa_pesquisa (
+  id        INT AUTO_INCREMENT PRIMARY KEY,
+  programa  VARCHAR(200) NOT NULL,
+  unidade   VARCHAR(200) NOT NULL,
+  ordem     INT NOT NULL DEFAULT 0,
+  ativo     BOOLEAN NOT NULL DEFAULT TRUE,
+  INDEX idx_programa_pesquisa_listagem (ativo, ordem)
+);
+
+CREATE TABLE artigo_cientifico (
+  id          INT AUTO_INCREMENT PRIMARY KEY,
+  autores     VARCHAR(250) NOT NULL,
+  titulo      VARCHAR(400) NOT NULL,
+  periodico   VARCHAR(150) NOT NULL,
+  ano         SMALLINT NOT NULL,
+  referencia  VARCHAR(200),
+  link        VARCHAR(500) NOT NULL,
+  ordem       INT NOT NULL DEFAULT 0,
+  ativo       BOOLEAN NOT NULL DEFAULT TRUE,
+  CONSTRAINT ck_artigo_ano CHECK (ano BETWEEN 1900 AND 2100),
+  INDEX idx_artigo_cientifico_listagem (ativo, ano, ordem)
+);
