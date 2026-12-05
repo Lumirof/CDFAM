@@ -325,7 +325,7 @@
     }
 
     async function iniciar() {
-        if (!localStorage.getItem('token')) return; // o script do <head> já redirecionou
+        if (!localStorage.getItem('token')) return;
 
         const resultados = await Promise.allSettled([
             carregarProgramas(),
@@ -335,7 +335,7 @@
         if (resultados.some((r) => r.status === 'rejected')) {
             avisar('Não foi possível carregar todos os dados. Recarregue a página.', true);
         }
-        // Mesmo com falha, mantém os botões "Adicionar novo" visíveis.
+        
         if (resultados[0].status === 'rejected') renderProgramas();
         if (resultados[1].status === 'rejected') renderArtigos();
     }

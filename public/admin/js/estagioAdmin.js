@@ -315,7 +315,7 @@ function renderEdicao(corpo, bloco, modalidade, itens) {
     }
     document.addEventListener('click', cancelarAoClicarFora);
 
-    // permite desligar o "clicar fora" quando a edição termina
+    
     return () => document.removeEventListener('click', cancelarAoClicarFora);
 }
 
