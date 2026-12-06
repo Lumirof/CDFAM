@@ -1,10 +1,10 @@
 (function () {
     const PAGINA_LOGIN = '/admin/pages/login.html';
     const CORES = ['cor-verde', 'cor-roxo', 'cor-petroleo', 'cor-amarelo', 'cor-azul'];
+    const ANO_MINIMO = 1900;
+    const ANO_MAXIMO = 2100;
 
     const el = (id) => document.getElementById(id);
-    const listaProgramas = el('lista-programas');
-    const listaArtigos = el('lista-artigos');
 
     let programas = [];
     let artigos = [];
@@ -76,30 +76,24 @@
         return n;
     }
 
-    function botaoIcone(icone, rotulo, aoClicar, classeExtra = '') {
-        const b = criar('button', `icone-acao ${classeExtra}`.trim());
+    function criarInput({ tipo = 'text', rotulo, placeholder = '', max, valor = '', classe = '' }) {
+        const i = criar('input', classe);
+        i.type = tipo;
+        i.placeholder = placeholder;
+        i.setAttribute('aria-label', rotulo);
+        if (max) i.maxLength = max;
+        i.value = valor ?? '';
+        return i;
+    }
+
+    function criarLixeira(rotulo) {
+        const b = criar('button', 'btn-lixeira');
         b.type = 'button';
         b.setAttribute('aria-label', rotulo);
         b.title = rotulo;
-        const i = criar('span', 'material-symbols-outlined', icone);
-        i.setAttribute('aria-hidden', 'true');
-        b.appendChild(i);
-        b.addEventListener('click', aoClicar);
+        b.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">delete</span>';
         return b;
     }
-
-    function botaoAdicionar(rotulo, aoClicar, classeExtra = '') {
-        const b = criar('button', `adicionar ${classeExtra}`.trim());
-        b.type = 'button';
-        const mais = criar('span', 'adicionar__mais');
-        const icone = criar('span', 'material-symbols-outlined', 'add');
-        icone.setAttribute('aria-hidden', 'true');
-        mais.appendChild(icone);
-        b.append(mais, document.createTextNode(rotulo));
-        b.addEventListener('click', aoClicar);
-        return b;
-    }
-
 
     function linkSeguro(url) {
         try {
@@ -110,130 +104,6 @@
         }
     }
 
-
-    function renderProgramas() {
-        listaProgramas.replaceChildren();
-
-        programas.forEach((p, i) => {
-            const card = criar('article', `programa ${CORES[i % CORES.length]}${p.ativo ? '' : ' programa--oculto'}`);
-            card.appendChild(criar('h3', '', p.programa));
-            card.appendChild(criar('p', '', p.unidade));
-
-            if (!p.ativo) card.appendChild(criar('div', '')).appendChild(criar('span', 'selo-oculto', 'Oculto no site'));
-
-            const acoes = criar('div', 'acoes-item');
-            acoes.append(
-                botaoIcone('edit', `Editar ${p.programa}`, () => abrirFormPrograma(p)),
-                botaoIcone('delete', `Excluir ${p.programa}`, () => pedirExclusao('programa', p), 'icone-acao--perigo')
-            );
-            card.appendChild(acoes);
-            listaProgramas.appendChild(card);
-        });
-
-        listaProgramas.appendChild(botaoAdicionar('Adicionar novo', () => abrirFormPrograma()));
-    }
-
-    function renderArtigos() {
-        listaArtigos.replaceChildren();
-
-        artigos.forEach((a) => {
-            const card = criar('article', `artigo${a.ativo ? '' : ' artigo--oculto'}`);
-            card.appendChild(criar('span', 'artigo__ano', String(a.ano)));
-
-            const texto = criar('div', 'artigo__texto');
-            texto.appendChild(criar('h3', '', a.titulo));
-            const linhaRef = [a.autores, [a.periodico, a.referencia].filter(Boolean).join('. ')].filter(Boolean).join(' · ');
-            texto.appendChild(criar('p', '', linhaRef));
-            if (!a.ativo) texto.appendChild(criar('span', 'selo-oculto', 'Oculto no site'));
-            card.appendChild(texto);
-
-            const lateral = criar('div', 'artigo__lateral');
-            const href = linkSeguro(a.link);
-            const ler = criar(href ? 'a' : 'span', 'artigo__botao', 'Ler artigo');
-            if (href) {
-                ler.href = href;
-                ler.target = '_blank';
-                ler.rel = 'noopener noreferrer';
-            }
-            const acoes = criar('div', 'acoes-item');
-            acoes.append(
-                botaoIcone('edit', `Editar artigo: ${a.titulo}`, () => abrirFormArtigo(a)),
-                botaoIcone('delete', `Excluir artigo: ${a.titulo}`, () => pedirExclusao('artigo', a), 'icone-acao--perigo')
-            );
-            lateral.append(ler, acoes);
-            card.appendChild(lateral);
-            listaArtigos.appendChild(card);
-        });
-
-        listaArtigos.appendChild(botaoAdicionar('Adicionar novo', () => abrirFormArtigo(), 'adicionar--linha'));
-    }
-
-
-    function configurarForm({ dialogId, formId, titulos, endpoint, campos, paraForm, dosCampos, aoSalvar }) {
-        const dialog = el(dialogId);
-        const form = el(formId);
-        const erro = form.querySelector('.erro-campo');
-        const tituloTexto = dialog.querySelector('.modal__titulo-texto');
-        const lapis = dialog.querySelector('.modal__lapis');
-        let idEmEdicao = null;
-
-        dialog.querySelectorAll('[data-fechar]').forEach((b) => b.addEventListener('click', () => dialog.close()));
-
-        function abrir(item) {
-            form.reset();
-            erro.textContent = '';
-            idEmEdicao = item ? item.id : null;
-            tituloTexto.textContent = item ? titulos.editar : titulos.novo;
-            lapis.hidden = !item;
-
-            if (item) {
-                Object.entries(paraForm(item)).forEach(([nome, valor]) => {
-                    form.elements[nome].value = valor ?? '';
-                });
-            }
-            dialog.showModal();
-            form.elements[campos[0]].focus();
-        }
-
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            erro.textContent = '';
-
-            if (!form.checkValidity()) {
-                form.reportValidity();
-                return;
-            }
-
-            const valores = {};
-            campos.forEach((nome) => { valores[nome] = form.elements[nome].value.trim(); });
-
-            let dados;
-            try {
-                dados = dosCampos(valores);
-            } catch (err) {
-                erro.textContent = err.message;
-                return;
-            }
-
-            const botao = form.querySelector('[type="submit"]');
-            botao.disabled = true;
-            try {
-                await chamar(idEmEdicao ? `${endpoint}/${idEmEdicao}` : endpoint, {
-                    method: idEmEdicao ? 'PUT' : 'POST',
-                    body: dados
-                });
-                dialog.close();
-                await aoSalvar();
-                avisar(idEmEdicao ? 'Alterações salvas.' : 'Item adicionado.');
-            } catch (err) {
-                erro.textContent = mensagemDeErro(err);
-            } finally {
-                botao.disabled = false;
-            }
-        });
-
-        return abrir;
-    }
 
     const FORMATO_REFERENCIA = 'Use o formato: Autores · Periódico. Ano; volume: páginas';
 
@@ -256,72 +126,274 @@
         return { autores, periodico, referencia };
     }
 
-    const abrirFormPrograma = configurarForm({
-        dialogId: 'modal-programa',
-        formId: 'form-programa',
-        titulos: { novo: 'Adicionar programa', editar: 'Editar programa' },
-        endpoint: '/admin/pesquisa-programas',
-        campos: ['programa', 'unidade'],
-        paraForm: (p) => ({ programa: p.programa, unidade: p.unidade }),
-        dosCampos: (v) => v,
-        aoSalvar: carregarProgramas
-    });
+    function criarSecao(cfg) {
+        const raiz = el(cfg.raizId);
 
-    const abrirFormArtigo = configurarForm({
-        dialogId: 'modal-artigo',
-        formId: 'form-artigo',
-        titulos: { novo: 'Adicionar artigo', editar: 'Editar artigo' },
-        endpoint: '/admin/pesquisa-artigos',
-        campos: ['ano', 'titulo', 'referencia_completa', 'link'],
-        paraForm: (a) => ({ ano: a.ano, titulo: a.titulo, referencia_completa: comporReferencia(a), link: a.link }),
-        dosCampos: (v) => ({ ano: v.ano, titulo: v.titulo, link: v.link, ...separarReferencia(v.referencia_completa) }),
-        aoSalvar: carregarArtigos
-    });
+        function desenhar() {
+            raiz.replaceChildren();
 
+            const btnEditar = criar('button', 'selo-editar');
+            btnEditar.type = 'button';
+            btnEditar.innerHTML = '<span>Editar</span><span class="material-symbols-outlined" aria-hidden="true">edit</span>';
 
-    const modalExcluir = el('modal-excluir');
-    let alvoExclusao = null;
+            const corpo = criar('div');
+            cfg.renderLeitura(corpo, cfg.itens());
 
-    modalExcluir.querySelector('[data-fechar]').addEventListener('click', () => modalExcluir.close());
+            btnEditar.addEventListener('click', () => {
+                btnEditar.hidden = true;
+                renderEdicao(corpo);
+            });
 
-    function pedirExclusao(tipo, item) {
-        alvoExclusao = { tipo, item };
-        const nome = tipo === 'programa' ? item.programa : item.titulo;
-        el('titulo-modal-excluir').textContent = tipo === 'programa' ? 'Excluir programa?' : 'Excluir artigo?';
-        el('texto-excluir').textContent = `"${nome}" será removido do site. Esta ação não pode ser desfeita.`;
-        modalExcluir.showModal();
+            raiz.append(btnEditar, corpo);
+        }
+
+        function renderEdicao(corpo) {
+            corpo.replaceChildren();
+
+            const area = criar('div');
+            const registros = [];
+            const removidos = [];
+
+            function novoCartao(item) {
+                const lixeira = criarLixeira(cfg.rotuloExcluir);
+                const cartao = cfg.criarCartao(item, lixeira);
+                const registro = { original: item || null, ler: cartao.ler };
+
+                lixeira.addEventListener('click', () => {
+                    if (registro.original) removidos.push(registro.original);
+                    registros.splice(registros.indexOf(registro), 1);
+                    cartao.el.remove();
+                });
+
+                area.appendChild(cartao.el);
+                registros.push(registro);
+                return cartao;
+            }
+
+            const erro = criar('p', 'erro-campo');
+            erro.setAttribute('role', 'alert');
+
+            const btnCancelar = criar('button', 'btn-cancelar', 'Cancelar');
+            btnCancelar.type = 'button';
+            btnCancelar.addEventListener('click', desenhar);
+
+            const btnSalvar = criar('button', 'btn-salvar', 'Salvar alterações');
+            btnSalvar.type = 'button';
+
+            const acoes = criar('div', 'edicao-acoes');
+            acoes.append(btnCancelar, btnSalvar);
+
+            const btnAdd = criar('button', 'btn-add-item');
+            btnAdd.type = 'button';
+            btnAdd.innerHTML = `<span class="material-symbols-outlined" aria-hidden="true">add_circle</span> ${cfg.rotuloAdicionar}`;
+            btnAdd.addEventListener('click', () => {
+                const cartao = novoCartao();
+                cartao.foco.focus();
+            });
+
+            btnSalvar.addEventListener('click', async () => {
+                erro.textContent = '';
+
+                let desejados;
+                try {
+                    desejados = registros.map((r) => ({ original: r.original, dados: r.ler() }));
+                } catch (err) {
+                    erro.textContent = err.message;
+                    return;
+                }
+
+                const criados = desejados.filter((d) => !d.original);
+                const alterados = desejados.filter((d) => d.original && cfg.mudou(d.original, d.dados));
+
+                if (removidos.length === 0 && criados.length === 0 && alterados.length === 0) {
+                    desenhar();
+                    return;
+                }
+
+                btnSalvar.disabled = true;
+                btnCancelar.disabled = true;
+
+                try {
+                    for (const item of removidos) {
+                        await chamar(`${cfg.endpoint}/${item.id}`, { method: 'DELETE' });
+                    }
+                    for (const d of alterados) {
+                        await chamar(`${cfg.endpoint}/${d.original.id}`, { method: 'PUT', body: d.dados });
+                    }
+                    for (const d of criados) {
+                        await chamar(cfg.endpoint, { method: 'POST', body: d.dados });
+                    }
+
+                    await cfg.recarregar();
+                    avisar('Alterações salvas.');
+                } catch (err) {
+                    avisar(mensagemDeErro(err), true);
+                    try {
+                        await cfg.recarregar();
+                    } catch {
+                        desenhar();
+                    }
+                }
+            });
+
+            const divisor = criar('hr', 'divisor-edicao');
+
+            cfg.itens().forEach((item) => novoCartao(item));
+
+            corpo.append(area, erro, acoes, divisor, btnAdd);
+        }
+
+        return { desenhar };
     }
 
-    el('form-excluir').addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (!alvoExclusao) return;
-        const { tipo, item } = alvoExclusao;
-        const endpoint = tipo === 'programa' ? '/admin/pesquisa-programas' : '/admin/pesquisa-artigos';
-        const botao = e.submitter || e.target.querySelector('[type="submit"]');
-        botao.disabled = true;
-        try {
-            await chamar(`${endpoint}/${item.id}`, { method: 'DELETE' });
-            modalExcluir.close();
-            await (tipo === 'programa' ? carregarProgramas() : carregarArtigos());
-            avisar(tipo === 'programa' ? 'Programa excluído.' : 'Artigo excluído.');
-        } catch (err) {
-            modalExcluir.close();
-            avisar(mensagemDeErro(err), true);
-        } finally {
-            botao.disabled = false;
-            alvoExclusao = null;
-        }
+
+    const secaoProgramas = criarSecao({
+        raizId: 'lista-programas',
+        endpoint: '/admin/pesquisa-programas',
+        rotuloExcluir: 'Excluir programa',
+        rotuloAdicionar: 'Adicionar programa',
+        itens: () => programas,
+        recarregar: carregarProgramas,
+
+        renderLeitura(corpo, itens) {
+            if (itens.length === 0) {
+                corpo.appendChild(criar('p', 'vazio', 'Nenhum programa cadastrado.'));
+                return;
+            }
+
+            const grade = criar('div', 'programas');
+            itens.forEach((p, i) => {
+                const card = criar('article', `programa ${CORES[i % CORES.length]}${p.ativo ? '' : ' programa--oculto'}`);
+                card.appendChild(criar('h3', '', p.programa));
+                card.appendChild(criar('p', '', p.unidade));
+                if (!p.ativo) card.appendChild(criar('div')).appendChild(criar('span', 'selo-oculto', 'Oculto no site'));
+                grade.appendChild(card);
+            });
+            corpo.appendChild(grade);
+        },
+
+        criarCartao(item, lixeira) {
+            const cartao = criar('div', 'edicao-cartao');
+            const topo = criar('div', 'edicao-topo');
+
+            const nome = criarInput({ rotulo: 'Nome do programa', placeholder: 'Nome do programa', max: 200, valor: item?.programa });
+            const unidade = criarInput({ rotulo: 'Instituição', placeholder: 'Instituição (ex.: DEFisio / FAMED / UFC)', max: 200, valor: item?.unidade });
+
+            topo.append(nome, lixeira);
+            cartao.append(topo, unidade);
+
+            return {
+                el: cartao,
+                foco: nome,
+                ler() {
+                    const programa = nome.value.trim();
+                    const un = unidade.value.trim();
+                    if (!programa || !un) throw new Error('Preencha o nome do programa e a instituição em todos os itens.');
+                    return { programa, unidade: un };
+                }
+            };
+        },
+
+        mudou: (original, d) => original.programa !== d.programa || original.unidade !== d.unidade
+    });
+
+    const secaoArtigos = criarSecao({
+        raizId: 'lista-artigos',
+        endpoint: '/admin/pesquisa-artigos',
+        rotuloExcluir: 'Excluir artigo',
+        rotuloAdicionar: 'Adicionar artigo',
+        itens: () => artigos,
+        recarregar: carregarArtigos,
+
+        renderLeitura(corpo, itens) {
+            if (itens.length === 0) {
+                corpo.appendChild(criar('p', 'vazio', 'Nenhum artigo cadastrado.'));
+                return;
+            }
+
+            const lista = criar('div', 'artigos');
+            itens.forEach((a) => {
+                const card = criar('article', `artigo${a.ativo ? '' : ' artigo--oculto'}`);
+                card.appendChild(criar('span', 'artigo__ano', String(a.ano)));
+
+                const texto = criar('div', 'artigo__texto');
+                texto.appendChild(criar('h3', '', a.titulo));
+                texto.appendChild(criar('p', '', comporReferencia(a)));
+                if (!a.ativo) texto.appendChild(criar('span', 'selo-oculto', 'Oculto no site'));
+                card.appendChild(texto);
+
+                const href = linkSeguro(a.link);
+                const ler = criar(href ? 'a' : 'span', 'artigo__botao', 'Ler artigo');
+                if (href) {
+                    ler.href = href;
+                    ler.target = '_blank';
+                    ler.rel = 'noopener noreferrer';
+                }
+                card.appendChild(ler);
+                lista.appendChild(card);
+            });
+            corpo.appendChild(lista);
+        },
+
+        criarCartao(item, lixeira) {
+            const cartao = criar('div', 'edicao-cartao');
+            const topo = criar('div', 'edicao-topo');
+
+            const ano = criarInput({ tipo: 'number', rotulo: 'Ano', placeholder: 'Ano', valor: item?.ano, classe: 'campo-ano' });
+            ano.min = ANO_MINIMO;
+            ano.max = ANO_MAXIMO;
+            ano.step = 1;
+            const titulo = criarInput({ rotulo: 'Título do artigo', placeholder: 'Título do artigo', max: 400, valor: item?.titulo, classe: 'campo-titulo' });
+            const referencia = criarInput({
+                rotulo: 'Referência',
+                placeholder: 'Autores · Periódico. Ano; volume: páginas',
+                max: 650,
+                valor: item ? comporReferencia(item) : ''
+            });
+            const link = criarInput({ tipo: 'url', rotulo: 'Link do artigo', placeholder: 'https://link', max: 500, valor: item?.link });
+
+            topo.append(ano, titulo, lixeira);
+            cartao.append(topo, referencia, link);
+
+            return {
+                el: cartao,
+                foco: ano,
+                ler() {
+                    const anoNum = Number(ano.value);
+                    if (!ano.value.trim() || !Number.isInteger(anoNum) || anoNum < ANO_MINIMO || anoNum > ANO_MAXIMO) {
+                        throw new Error(`Informe um ano entre ${ANO_MINIMO} e ${ANO_MAXIMO} em todos os artigos.`);
+                    }
+                    const tituloTxt = titulo.value.trim();
+                    if (!tituloTxt) throw new Error('Preencha o título em todos os artigos.');
+
+                    const ref = separarReferencia(referencia.value.trim());
+
+                    const href = linkSeguro(link.value.trim());
+                    if (!href) throw new Error('Informe um link válido (http ou https) em todos os artigos.');
+
+                    return { ano: anoNum, titulo: tituloTxt, link: link.value.trim(), ...ref };
+                }
+            };
+        },
+
+        mudou: (o, d) =>
+            Number(o.ano) !== d.ano ||
+            o.titulo !== d.titulo ||
+            o.link !== d.link ||
+            o.autores !== d.autores ||
+            o.periodico !== d.periodico ||
+            (o.referencia || '') !== d.referencia
     });
 
 
     async function carregarProgramas() {
         programas = await chamar('/admin/pesquisa-programas');
-        renderProgramas();
+        secaoProgramas.desenhar();
     }
 
     async function carregarArtigos() {
         artigos = await chamar('/admin/pesquisa-artigos');
-        renderArtigos();
+        secaoArtigos.desenhar();
     }
 
     async function iniciar() {
@@ -335,9 +407,9 @@
         if (resultados.some((r) => r.status === 'rejected')) {
             avisar('Não foi possível carregar todos os dados. Recarregue a página.', true);
         }
-        
-        if (resultados[0].status === 'rejected') renderProgramas();
-        if (resultados[1].status === 'rejected') renderArtigos();
+
+        if (resultados[0].status === 'rejected') secaoProgramas.desenhar();
+        if (resultados[1].status === 'rejected') secaoArtigos.desenhar();
     }
 
     iniciar();

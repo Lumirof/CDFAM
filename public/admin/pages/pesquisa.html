@@ -31,11 +31,7 @@
             <h1>Pesquisas e Artigos</h1>
         </div>
 
-        <p class="intro">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-            labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-            aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum
-            dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia
-            deserunt mollit anim id est laborum.</p>
+        <p class="intro">Comprometida com a formação acadêmica de excelência e a melhoria dos indicadores sociais e de saúde, a CDFAM/PREX/UFC apoia estudos de graduação e pós-graduação em diversas áreas da saúde. Navegue pelas abas abaixo para conhecer os programas vinculados e acessar os artigos científicos publicados.</p>
 
         <div class="abas" role="tablist">
             <a href="#pesquisas" class="aba aba--ativa" role="tab">Pesquisas</a>
@@ -45,81 +41,19 @@
         <section id="pesquisas" class="bloco">
             <h2>Pesquisas</h2>
             <h3 class="subtitulo">Programas de Pós-graduação que desenvolvem pesquisas na CDFAM/PREX/UFC</h3>
-            <div class="programas" id="lista-programas" aria-live="polite"></div>
+            <div class="area-admin area-admin--estreita" id="lista-programas" aria-live="polite"></div>
         </section>
 
         <section id="artigos" class="bloco">
             <h2>Artigos científicos</h2>
             <h3 class="subtitulo">Fruto das pesquisas desenvolvidas na CDFAM</h3>
-            <div class="artigos" id="lista-artigos" aria-live="polite"></div>
+            <div class="area-admin" id="lista-artigos" aria-live="polite"></div>
         </section>
     </main>
 
     <div id="layout-rodape"></div>
 
     <div class="aviso" id="aviso" role="status" aria-live="polite" hidden></div>
-
-    <dialog class="modal" id="modal-programa" aria-labelledby="titulo-modal-programa">
-        <form id="form-programa" novalidate>
-            <h2 id="titulo-modal-programa">
-                <span class="modal__titulo-texto">Adicionar programa</span>
-                <span class="material-symbols-outlined modal__lapis" aria-hidden="true" hidden>edit</span>
-            </h2>
-            <label class="campo-form">Nome do programa
-                <input type="text" name="programa" maxlength="200" required>
-            </label>
-            <label class="campo-form">Instituição
-                <input type="text" name="unidade" maxlength="200" placeholder="Ex.: DEFisio / FAMED / UFC" required>
-            </label>
-            <p class="erro-campo" role="alert"></p>
-            <hr class="modal__linha">
-            <div class="modal__acoes">
-                <button type="button" class="btn btn--contorno" data-fechar>Cancelar</button>
-                <button type="submit" class="btn btn--cheio">Salvar</button>
-            </div>
-        </form>
-    </dialog>
-
-    <dialog class="modal modal--artigo" id="modal-artigo" aria-labelledby="titulo-modal-artigo">
-        <form id="form-artigo" novalidate>
-            <h2 id="titulo-modal-artigo">
-                <span class="modal__titulo-texto">Adicionar artigo</span>
-                <span class="material-symbols-outlined modal__lapis" aria-hidden="true" hidden>edit</span>
-            </h2>
-            <div class="linha-form">
-                <label class="campo-form campo-form--ano">Ano
-                    <input type="number" name="ano" min="1900" max="2100" step="1" placeholder="2022" required>
-                </label>
-                <label class="campo-form">Título
-                    <input type="text" name="titulo" maxlength="400" required>
-                </label>
-            </div>
-            <label class="campo-form">Referência
-                <input type="text" name="referencia_completa" maxlength="650"
-                    placeholder="Autores · Periódico. Ano; volume: páginas" required>
-            </label>
-            <label class="campo-form">Link do artigo
-                <input type="url" name="link" maxlength="500" placeholder="https://link" required>
-            </label>
-            <p class="erro-campo" role="alert"></p>
-            <hr class="modal__linha">
-            <div class="modal__acoes">
-                <button type="button" class="btn btn--contorno" data-fechar>Cancelar</button>
-                <button type="submit" class="btn btn--cheio">Salvar</button>
-            </div>
-        </form>
-    </dialog>
-
-    <dialog class="modal modal--estreito" id="modal-excluir" aria-labelledby="titulo-modal-excluir">
-        <form method="dialog" id="form-excluir">
-            <h2 id="titulo-modal-excluir">Excluir item?</h2>
-            <p id="texto-excluir"></p>
-            <div class="modal__acoes">
-                <button type="button" class="btn btn--contorno" data-fechar>Cancelar</button>
-                <button type="submit" class="btn btn--perigo">Excluir</button>
-            </div>
-        </form>
-    </dialog>
 
     <script src="../../js/api.js"></script>
     <script src="../../js/layout.js"></script>
