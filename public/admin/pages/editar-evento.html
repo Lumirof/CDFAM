@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editar evento – CDFAM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
+  <!-- Mesma base das outras páginas (cabeçalho, cores) + estilos só do formulário -->
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/admin/css/menu-admin.css">
+  <link rel="stylesheet" href="/admin/css/noticias-admin.css">
+  <link rel="stylesheet" href="/admin/css/agenda-admin.css">
+</head>
+<body>
+  <div id="layout-cabecalho"></div>
+  <main class="conteudo editor-main">
+    <h1>Editar evento</h1>
+    <p id="situacao" class="situacao"></p>
+    <form id="form-evento" class="form-noticia" data-modo="editar">
+      <div class="campo-form"><label for="titulo">Título</label><input id="titulo" name="titulo" maxlength="200" required placeholder="Título do evento"></div>
+      <div class="campo-form"><label for="categoria_id">Categoria</label><select id="categoria_id" name="categoria_id"><option value="">Carregando categorias...</option></select></div>
+      <div class="campo-form campo-form--marcar"><label for="dia_inteiro"><input type="checkbox" id="dia_inteiro" name="dia_inteiro"> Evento de dia inteiro</label></div>
+      <div class="linha-form">
+        <div class="campo-form"><label for="data_inicio">Data de início</label><input type="date" id="data_inicio" name="data_inicio" required></div>
+        <div class="campo-form"><label for="hora_inicio">Hora de início</label><input type="time" id="hora_inicio" name="hora_inicio"></div>
+      </div>
+      <div class="linha-form">
+        <div class="campo-form"><label for="data_fim">Data de término (opcional)</label><input type="date" id="data_fim" name="data_fim"></div>
+        <div class="campo-form"><label for="hora_fim">Hora de término (opcional)</label><input type="time" id="hora_fim" name="hora_fim"></div>
+      </div>
+      <div class="campo-form"><label for="local">Local</label><input id="local" name="local" maxlength="150" placeholder="Ex.: Sala 1"></div>
+      <div class="campo-form"><label for="publico_alvo">Público-alvo</label><input id="publico_alvo" name="publico_alvo" maxlength="150" placeholder="Ex.: Comunidade em geral"></div>
+      <div class="campo-form"><label for="descricao">Descrição</label><textarea id="descricao" name="descricao" rows="5" placeholder="Descrição do evento"></textarea></div>
+      <p id="mensagem-form" class="mensagem" role="status"></p>
+      <div class="acoes-form"><a id="cancelar" class="botao-secundario" href="/admin/pages/agenda.html">Cancelar</a><button class="botao-primario" type="submit">Salvar alterações</button></div>
+    </form>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/admin/js/menu-admin.js"></script>
+  <script src="/admin/js/api-admin.js"></script>
+  <script src="/admin/js/evento-form.js"></script>
+</body>
+</html>

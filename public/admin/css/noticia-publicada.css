@@ -1,0 +1,23 @@
+/* Tela de confirmação (admin/pages/noticia-publicada.html) */
+.confirmacao {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 56px 24px 64px;
+  background: #ececec;
+  border-radius: 14px;
+  text-align: center;
+}
+.confirmacao__icone { font-size: 96px; font-variation-settings: 'wght' 300; color: var(--texto); }
+.confirmacao__texto { margin: 18px 0 34px; font-size: 16px; }
+
+.confirmacao__acoes { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px; }
+.confirmacao__botao {
+  padding: 8px 22px;
+  border-radius: 5px;
+  background: var(--azul);
+  color: var(--texto);
+  font-size: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .25);
+  transition: background-color .2s ease;
+}
+.confirmacao__botao:hover { background: var(--azul-escuro); }
