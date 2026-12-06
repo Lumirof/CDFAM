@@ -5,6 +5,12 @@ async function apiRequest(endpoint, options = {}) {
         ...options.headers
     };
 
+    const token = localStorage.getItem('token');
+
+    if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+    }
+
     let body = options.body;
 
     if (body && typeof body === 'object' && !(body instanceof FormData)) {
@@ -25,9 +31,17 @@ async function apiRequest(endpoint, options = {}) {
             ? await resposta.json()
             : null;
 
+        if (resposta.status === 401) {
+            localStorage.removeItem('token');
+            localStorage.removeItem('administrador');
+
+            window.location.href = '/admin/pages/login.html';
+
+            throw new Error('Sua sessão expirou. Faça login novamente.');
+        }
+
         if (resposta.status >= 500) {
             window.location.href = '/pages/erro500.html';
-
             throw new Error('Erro interno do servidor.');
         }
 
@@ -40,9 +54,7 @@ async function apiRequest(endpoint, options = {}) {
         return dados;
 
     } catch (erro) {
-
         console.error('Erro na comunicação com a API:', erro);
-
         throw erro;
     }
 }

@@ -5,7 +5,7 @@ const mensagemLogin = document.getElementById('mensagem-login');
 const botaoEntrar = document.querySelector('.botao-entrar');
 const botaoMostrarSenha = document.getElementById('mostrar-senha');
 
-const PAGINA_ADMIN = '../../index.html';
+const PAGINA_ADMIN = 'pages/index.html';
 
 function exibirMensagem(texto, tipo) {
     mensagemLogin.textContent = texto;
@@ -36,6 +36,7 @@ formLogin.addEventListener('submit', async (event) => {
     botaoEntrar.textContent = 'Entrando...';
     mensagemLogin.className = 'mensagem-login';
 
+    console.log('Formulário de login acionado!');
     try {
         const resposta = await apiRequest('/auth/login', {
             method: 'POST',

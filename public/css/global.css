@@ -112,11 +112,65 @@ h1 {
 
 :focus-visible { outline: 3px solid var(--texto); outline-offset: 2px; }
 
+.usuario--admin {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--branco);
+  background: none;
+  border: none;
+}
+
+.usuario--admin .material-symbols-outlined {
+  font-size: 32px;
+}
+
+.usuario__nome {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#botao-sair {
+  background: var(--azul-escuro);
+  color: var(--branco);
+  border: 1px solid var(--branco);
+  border-radius: 6px;
+  padding: 7px 16px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .2s ease, transform .2s ease;
+}
+
+#botao-sair:hover {
+  background: #007da6;
+  transform: scale(1.05);
+}
+
+#botao-sair:focus-visible {
+  outline: 3px solid var(--texto);
+  outline-offset: 3px;
+}
+
 @media (max-width: 900px) {
   .topo__barra { padding: 0 24px; }
 }
+
 @media (max-width: 640px) {
-  .menu { justify-content: flex-start; }
-  h1 { font-size: 22px; }
-  .rodape__contatos { flex-direction: column; align-items: flex-start; }
+  .usuario--admin {
+    gap: 7px;
+  }
+
+  .usuario__nome {
+    font-size: 12px;
+    max-width: 110px;
+    overflow-wrap: anywhere;
+  }
+
+  #botao-sair {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
 }
