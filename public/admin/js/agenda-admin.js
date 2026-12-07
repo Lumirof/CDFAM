@@ -51,6 +51,14 @@
         return new Date(a, m - 1, d);
     }
 
+    function icone(nome) {
+        const span = document.createElement('span');
+        span.className = 'material-symbols-outlined';
+        span.setAttribute('aria-hidden', 'true');
+        span.textContent = nome;
+        return span;
+    }
+
     function criar(tag, classe, texto) {
         const elemento = document.createElement(tag);
         if (classe) elemento.className = classe;
@@ -184,10 +192,12 @@
         const editar = criar('a', 'evento__acao', 'Editar');
         editar.href = `/admin/pages/editar-evento.html?id=${evento.id}`;
         editar.setAttribute('aria-label', `Editar: ${evento.titulo}`);
+        editar.append(icone('edit'));
 
         const arquivar = criar('button', 'evento__acao', 'Arquivar');
         arquivar.type = 'button';
         arquivar.setAttribute('aria-label', `Arquivar: ${evento.titulo}`);
+        arquivar.append(icone('archive'));
         arquivar.addEventListener('click', () => pedirArquivamento(evento));
 
         acoes.append(editar, arquivar);

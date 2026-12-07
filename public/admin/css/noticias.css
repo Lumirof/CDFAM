@@ -6,17 +6,27 @@
 
 .barra-admin { display: flex; justify-content: flex-end; gap: 10px; margin: -8px 0 14px; }
 
-.botao-admin {
-  border: 1px solid var(--azul);
-  background: var(--fundo);
-  color: var(--azul-escuro);
-  border-radius: 6px;
-  padding: 3px 22px;
-  font: 600 11px "Inter", Arial, sans-serif;
+.botao-admin,
+.card__acoes button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 88px;
+  background: var(--azul);
+  color: #fff;
+  border: 0;
+  border-radius: 16px;
+  padding: 7px 15px 7px 19px;
+  font: 600 13px "Inter", Arial, sans-serif;
+  line-height: 1;
   cursor: pointer;
-  transition: background-color .2s ease, color .2s ease;
+  transition: background-color .2s ease;
 }
-.botao-admin:hover { background: var(--azul); color: var(--branco); }
+.botao-admin:hover,
+.card__acoes button:hover:not(:disabled) { background: var(--azul-escuro); }
+.botao-admin .material-symbols-outlined,
+.card__acoes button .material-symbols-outlined { font-size: 15px; line-height: 1; }
 
 .destaque__seta {
   position: absolute;
@@ -62,17 +72,7 @@
   padding-top: 24px;
   font-size: 10px;
 }
-.card__acoes { display: flex; gap: 6px; }
-.card__acoes button {
-  border: 1px solid var(--azul);
-  border-radius: 6px;
-  background: var(--fundo);
-  color: var(--azul-escuro);
-  padding: 2px 16px;
-  font: 500 10px "Inter", Arial, sans-serif;
-  cursor: pointer;
-}
-.card__acoes button:hover:not(:disabled) { background: var(--azul); color: var(--branco); }
+.card__acoes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
 .card__acoes button:disabled { opacity: .5; cursor: wait; }
 
 .card--adicionar {
