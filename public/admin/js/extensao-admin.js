@@ -1,5 +1,7 @@
 const CHAVE_INTRO = "cdfam_intro_extensao";
 
+const CORES = ["cor-verde", "cor-roxo", "cor-petroleo", "cor-amarelo", "cor-azul"];
+
 const listaAcoes = document.getElementById("listaAcoes");
 const botaoAdicionar = document.getElementById("adicionarAcao");
 
@@ -47,7 +49,6 @@ function escaparHTML(texto) {
 }
 
 
-// Faz a caixa de texto crescer até mostrar todo o conteúdo (sem barra de rolagem).
 function ajustarAltura(campo) {
 
     if (!campo || !campo.offsetParent) {
@@ -190,7 +191,7 @@ function renderizarAcoes() {
 
         const card = document.createElement("article");
 
-        card.className = "acao";
+        card.className = `acao ${CORES[indice % CORES.length]}`;
         card.dataset.indice = indice;
 
         const titulo = escaparHTML(acao.titulo);
@@ -292,9 +293,7 @@ function renderizarAcoes() {
                             </div>
                         `
                         : `
-                            <div class="acao-descricao">
-                                ${descricao}
-                            </div>
+                            <div class="acao-descricao">${descricao}</div>
                         `
                     : ""
                 }
@@ -629,23 +628,5 @@ if (document.fonts && document.fonts.ready) {
 
 mostrarLeituraIntro();
 
-
-const linksNavegacao = document.querySelectorAll(
-    ".navegacao a"
-);
-
-linksNavegacao.forEach(link => {
-
-    link.addEventListener("click", function() {
-
-        linksNavegacao.forEach(item => {
-            item.classList.remove("link-ativo");
-        });
-
-        link.classList.add("link-ativo");
-
-    });
-
-});
 
 carregarAcoes();
