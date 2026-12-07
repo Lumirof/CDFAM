@@ -158,10 +158,17 @@
 
     
 
+    const ICONES_ACAO = { editar: 'edit', arquivar: 'archive' };
+
     function criarBotaoAcao(rotulo, acao) {
         const botao = criar('button', '', rotulo);
         botao.type = 'button';
         botao.dataset.acao = acao;
+
+        const icone = criar('span', 'material-symbols-outlined', ICONES_ACAO[acao]);
+        icone.setAttribute('aria-hidden', 'true');
+        botao.append(icone);
+
         return botao;
     }
 

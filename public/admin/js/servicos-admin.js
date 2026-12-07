@@ -134,6 +134,8 @@
     function desenharBarra() {
         const barra = el('barra-servico');
         const s = servicoAtual();
+        const areaNovo = el('area-novo-servico');
+        areaNovo.replaceChildren();
 
         if (editando !== null) {
             const cancelar = botao('Cancelar', 'botao-admin botao-admin--pequeno', cancelarEdicao);
@@ -147,9 +149,13 @@
             return;
         }
 
-        const adicionar = botao('Adicionar serviço', 'botao-admin botao-admin--pequeno', () => iniciarEdicao('novo'), 'add');
+        const adicionar = criar('button', 'botao-adicionar');
+        adicionar.type = 'button';
+        adicionar.append(icone('add_circle'), 'Adicionar serviço');
         adicionar.disabled = ocupado;
-        barra.replaceChildren(adicionar);
+        adicionar.addEventListener('click', () => iniciarEdicao('novo'));
+        areaNovo.append(adicionar);
+        barra.replaceChildren();
 
         if (s) {
             const desativar = botao('Desativar', 'botao-admin botao-admin--pequeno', pedirDesativar, 'block');
@@ -259,7 +265,7 @@
         if (!s) return;
         await executar(async () => {
             await apiRequest(`/admin/servicos/${s.id}`, { method: 'DELETE' });
-            return null; // não encontra mais o serviço: fica na mesma posição da lista
+            return null; 
         }, 'Serviço desativado.');
     }
 
@@ -579,7 +585,7 @@
         if (novo) {
             ordem = servicos.reduce((maior, x) => Math.max(maior, Number(x.ordem) || 0), 0) + 1;
         } else {
-            ordem = servicoAtual().ordem; // a posição na lista não é editada aqui
+            ordem = servicoAtual().ordem; 
         }
 
         const dadosHorarios = coletarHorarios();
@@ -611,7 +617,7 @@
     
 
     async function iniciar() {
-        if (!localStorage.getItem('token')) return; // o layout-admin.js já leva para o login
+        if (!localStorage.getItem('token')) return; 
 
         el('desativar-cancelar').addEventListener('click', () => modal.close());
         el('desativar-confirmar').addEventListener('click', desativarServico);
