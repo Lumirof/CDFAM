@@ -1,4 +1,4 @@
-const BANNER_IMAGENS = [];
+const BANNER_IMAGENS = ["../assets/img-serviços.png"];
 
 function placeholderCinza() {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450">
