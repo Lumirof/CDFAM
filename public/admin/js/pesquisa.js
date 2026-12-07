@@ -126,6 +126,12 @@
         return { autores, periodico, referencia };
     }
 
+
+    /*
+     * Seção editável: mostra a leitura e, ao clicar em "Editar", troca o conteúdo
+     * por cartões de edição na própria página (sem modal).
+     * As alterações só vão para a API ao clicar em "Salvar alterações".
+     */
     function criarSecao(cfg) {
         const raiz = el(cfg.raizId);
 
@@ -160,6 +166,7 @@
                 const registro = { original: item || null, ler: cartao.ler };
 
                 lixeira.addEventListener('click', () => {
+                    if (!confirm(cfg.mensagemExcluir)) return;
                     if (registro.original) removidos.push(registro.original);
                     registros.splice(registros.indexOf(registro), 1);
                     cartao.el.remove();
@@ -227,6 +234,7 @@
                     await cfg.recarregar();
                     avisar('Alterações salvas.');
                 } catch (err) {
+                    // Parte das alterações pode já ter sido gravada: recarrega para mostrar o estado real.
                     avisar(mensagemDeErro(err), true);
                     try {
                         await cfg.recarregar();
@@ -251,6 +259,7 @@
         raizId: 'lista-programas',
         endpoint: '/admin/pesquisa-programas',
         rotuloExcluir: 'Excluir programa',
+        mensagemExcluir: 'Excluir este programa?',
         rotuloAdicionar: 'Adicionar programa',
         itens: () => programas,
         recarregar: carregarProgramas,
@@ -301,6 +310,7 @@
         raizId: 'lista-artigos',
         endpoint: '/admin/pesquisa-artigos',
         rotuloExcluir: 'Excluir artigo',
+        mensagemExcluir: 'Excluir este artigo?',
         rotuloAdicionar: 'Adicionar artigo',
         itens: () => artigos,
         recarregar: carregarArtigos,

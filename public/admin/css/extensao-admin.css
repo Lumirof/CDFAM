@@ -1,0 +1,529 @@
+.conteudo > h1 {
+    color: var(--texto);
+    text-align: left;
+    font-size: 28px;
+    font-weight: 400;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+
+.apresentacao-acoes {
+    display: flex;
+    justify-content: flex-end;
+
+    margin-bottom: 12px;
+}
+
+.apresentacao-texto {
+    margin-bottom: 36px;
+
+    font-size: 14px;
+    line-height: 1.65;
+
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.apresentacao textarea {
+    display: block;
+    width: 100%;
+    min-height: 120px;
+    padding: 14px 16px;
+
+    border: 1px solid #555;
+    border-radius: 8px;
+
+    background: white;
+    color: var(--texto);
+
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.65;
+
+    /* cresce sozinha, sem barra de rolagem */
+    resize: none;
+    overflow: hidden;
+}
+
+.apresentacao textarea:focus,
+.acao input:focus,
+.acao textarea:focus {
+    outline: none;
+    border-color: var(--azul);
+}
+
+.botoes {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+
+    margin-top: 20px;
+    margin-bottom: 36px;
+}
+
+.btn-principal,
+.btn-secundario {
+    padding: 10px 24px;
+
+    border: 1px solid var(--azul);
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.btn-principal {
+    background: var(--azul);
+    color: white;
+}
+
+.btn-principal:hover {
+    background: var(--azul-escuro);
+}
+
+.btn-secundario {
+    background: white;
+    color: var(--azul-escuro);
+}
+
+
+.navegacao {
+    display: flex;
+    gap: 25px;
+
+    border-bottom: 1px solid #999;
+
+    margin-bottom: 35px;
+}
+
+.navegacao a {
+    padding: 10px 3px;
+
+    color: var(--texto);
+    text-decoration: none;
+
+    font-size: 13px;
+}
+
+.navegacao a:hover,
+.navegacao .link-ativo {
+    border-bottom: 3px solid var(--azul);
+}
+
+
+.passos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 30px;
+
+    margin: 0 5px 25px;
+}
+
+.passos div {
+    background: var(--azul);
+    color: white;
+
+    padding: 10px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+.etapas {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.etapa {
+    min-height: 220px;
+
+    background: white;
+
+    border-bottom: 7px solid var(--azul);
+    border-radius: 5px;
+
+    box-shadow: 0 2px 6px #00000015;
+
+    padding: 20px;
+}
+
+.etapa-titulo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.etapa h3 {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.numero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 34px;
+    height: 34px;
+
+    border-radius: 50%;
+
+    background: var(--azul);
+    color: white;
+
+    font-size: 15px;
+}
+
+
+#acoes {
+    margin-top: 35px;
+    scroll-margin-top: 200px;
+}
+
+#acoes h2 {
+    margin-bottom: 25px;
+
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+
+/* CARD */
+
+.acao {
+    position: relative;
+
+    /* espaço entre uma ação e a próxima */
+    margin-bottom: 48px;
+}
+
+.acao-caixa {
+    background: white;
+
+    border-radius: 6px;
+    box-shadow: 0 1px 4px #00000018;
+
+    padding: 24px 24px 28px;
+}
+
+
+.acao-acoes {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+
+    /* espaço entre os botões e a caixa */
+    margin-bottom: 14px;
+}
+
+.btn-editar,
+.btn-excluir {
+    border: none;
+    cursor: pointer;
+}
+
+.btn-editar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    background: var(--azul);
+    color: white;
+
+    border-radius: 16px;
+
+    padding: 7px 16px 7px 18px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.btn-editar:hover {
+    background: var(--azul-escuro);
+}
+
+.btn-excluir {
+    display: flex;
+    align-items: center;
+
+    background: transparent;
+    color: #444;
+
+    padding: 5px;
+    border-radius: 6px;
+}
+
+.btn-excluir:hover {
+    color: #d32f2f;
+    background: #0000000d;
+}
+
+.btn-editar .material-symbols-outlined {
+    font-size: 15px;
+}
+
+.btn-excluir .material-symbols-outlined {
+    font-size: 22px;
+}
+
+
+.acao-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.acao-titulo {
+    flex: 1;
+
+    font-size: 16px;
+    line-height: 1.45;
+
+    overflow-wrap: anywhere;
+}
+
+.acao input {
+    width: 100%;
+
+    padding: 12px 14px;
+
+    border: 1px solid #555;
+    border-radius: 8px;
+
+    background: #fff;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    color: var(--texto);
+}
+
+
+.btn-expandir {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    background: transparent;
+
+    padding: 3px;
+
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.btn-expandir .material-symbols-outlined {
+    font-size: 26px;
+}
+
+
+.acao-descricao {
+    margin-top: 22px;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.acao textarea {
+    display: block;
+    width: 100%;
+    min-height: 120px;
+
+    padding: 14px 16px;
+    margin-top: 18px;
+
+    border: 1px solid #555;
+    border-radius: 8px;
+
+    background: #fff;
+
+    /* cresce sozinha, sem barra de rolagem */
+    resize: none;
+    overflow: hidden;
+
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.7;
+
+    color: var(--texto);
+}
+
+
+/* BOTÕES DA EDIÇÃO */
+
+.acao-edicao-botoes {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+
+    margin-top: 24px;
+}
+
+.acao-edicao-botoes button {
+    padding: 10px 24px;
+
+    border: 1px solid var(--azul);
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.acao-edicao-botoes .cancelar {
+    background: white;
+    color: var(--azul-escuro);
+}
+
+.acao-edicao-botoes .salvar {
+    background: var(--azul);
+    color: white;
+}
+
+.acao-edicao-botoes .salvar:hover {
+    background: var(--azul-escuro);
+}
+
+
+.adicionar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    margin: 36px 0 30px;
+    padding: 16px;
+
+    background: white;
+    border: 1px solid #7fd6ef;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 16px;
+    color: #222;
+
+    cursor: pointer;
+}
+
+.adicionar:hover {
+    background: #e8f8fd;
+    border-color: var(--azul);
+}
+
+.adicionar .material-symbols-outlined {
+    color: var(--azul);
+    font-size: 28px;
+}
+
+
+.mensagem {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 200;
+
+    display: none;
+
+    padding: 12px 18px;
+
+    border-radius: 5px;
+
+    background: #222;
+    color: white;
+
+    font-size: 13px;
+}
+
+.mensagem.visivel {
+    display: block;
+}
+
+
+/* CAIXA CINZA NO MODO DE EDIÇÃO */
+
+#introducaoEdicao,
+.acao-caixa:has(.acao-input-titulo) {
+    background: #e6e9ee;
+    border: 1px solid #cfd4db;
+    border-radius: 12px;
+    box-shadow: none;
+
+    padding: 28px;
+}
+
+#introducaoEdicao {
+    margin-bottom: 36px;
+}
+
+#introducaoEdicao .botoes {
+    margin: 24px 0 0;
+}
+
+.acao-caixa:has(.acao-input-titulo) .btn-expandir {
+    color: #333;
+}
+
+
+/* ELEMENTOS OCULTOS */
+
+[hidden] {
+    display: none !important;
+}
+
+
+@media (max-width: 650px) {
+
+    .passos {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .etapa {
+        min-height: 180px;
+    }
+
+    #acoes h2 {
+        font-size: 15px;
+    }
+
+    .acao {
+        margin-bottom: 40px;
+    }
+
+    .acao-caixa {
+        padding: 18px 14px 22px;
+    }
+
+    #introducaoEdicao,
+    .acao-caixa:has(.acao-input-titulo) {
+        padding: 18px 14px;
+    }
+
+    .navegacao {
+        gap: 15px;
+    }
+
+    .navegacao a {
+        font-size: 12px;
+    }
+
+}
