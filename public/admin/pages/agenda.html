@@ -47,6 +47,7 @@
                 </p>
             </section>
 
+            <div class="agenda__lateral">
             <aside class="eventos" id="painel-eventos" aria-label="Eventos do dia">
                 <div class="eventos__topo">
                     <div>
@@ -64,12 +65,13 @@
                 </div>
                 <div id="eventos-lista" class="eventos__lista" aria-live="polite"></div>
             </aside>
-        </div>
 
-        <a id="adicionar-evento" class="agenda-novo" href="/admin/pages/novo-evento.html">
-            <span class="agenda-novo__icone material-symbols-outlined" aria-hidden="true">add</span>
-            Adicionar novo
-        </a>
+            <a id="adicionar-evento" class="agenda-novo" href="/admin/pages/novo-evento.html">
+                <span class="agenda-novo__icone material-symbols-outlined" aria-hidden="true">add_circle</span>
+                Adicionar evento
+            </a>
+            </div>
+        </div>
 
         <p id="mensagem-agenda" class="mensagem-agenda" role="status"></p>
     </main>
