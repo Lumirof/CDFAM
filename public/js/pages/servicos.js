@@ -63,7 +63,6 @@ function mostrarHorarios(servicoId) {
         linhaHorario.textContent = `${dia}: ${periodo}`;
         item.appendChild(linhaHorario);
 
-        // Atividade e observação ficam juntas, entre parênteses, na linha de baixo.
         const especificacao = [horario.atividade_nome, horario.observacao]
             .filter(Boolean)
             .join(' — ');

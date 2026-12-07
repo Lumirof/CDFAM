@@ -11,7 +11,7 @@
         return n;
     }
 
-    // Só deixa abrir links http/https.
+
     function linkSeguro(url) {
         try {
             const u = new URL(url);

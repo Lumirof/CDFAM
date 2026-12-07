@@ -126,12 +126,6 @@
         return { autores, periodico, referencia };
     }
 
-
-    /*
-     * Seção editável: mostra a leitura e, ao clicar em "Editar", troca o conteúdo
-     * por cartões de edição na própria página (sem modal).
-     * As alterações só vão para a API ao clicar em "Salvar alterações".
-     */
     function criarSecao(cfg) {
         const raiz = el(cfg.raizId);
 
@@ -234,7 +228,7 @@
                     await cfg.recarregar();
                     avisar('Alterações salvas.');
                 } catch (err) {
-                    // Parte das alterações pode já ter sido gravada: recarrega para mostrar o estado real.
+                    
                     avisar(mensagemDeErro(err), true);
                     try {
                         await cfg.recarregar();

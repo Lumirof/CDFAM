@@ -1,4 +1,4 @@
-/* O título "Serviços" usa o mesmo tamanho do h1 global (igual a "Notícias"). */
+
 .titulo-simples { margin-bottom: 14px; }
 
 .mensagem { text-align: center; color: var(--cinza-texto); font-size: 14px; }
