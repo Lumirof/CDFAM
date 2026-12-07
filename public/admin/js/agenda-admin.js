@@ -1,3 +1,4 @@
+
 (function () {
     const MESES = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' });
     const DATA_FORMATADA = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
@@ -10,7 +11,7 @@
     const painel = document.getElementById('painel-eventos');
     const mensagem = document.getElementById('mensagem-agenda');
     const linkAdicionar = document.getElementById('adicionar-evento');
-    const botaoEditar = document.getElementById('botao-editar');
+   
     const botaoMesAnterior = document.getElementById('mes-anterior');
     const botaoMesProximo = document.getElementById('mes-proximo');
     const botaoDiaAnterior = document.getElementById('dia-anterior');
@@ -19,6 +20,12 @@
     const modalTexto = document.getElementById('modal-arquivar-texto');
     const botaoArquivarConfirmar = document.getElementById('arquivar-confirmar');
     const botaoArquivarCancelar = document.getElementById('arquivar-cancelar');
+    const botaoArquivados = document.getElementById('botao-arquivados');
+    const modalLista = document.getElementById('modal-lista');
+    const modalItens = document.getElementById('modal-itens');
+    const modalVazio = document.getElementById('modal-vazio');
+    const modalBusca = document.getElementById('modal-busca');
+    let listaArquivados = [];
 
     let porDia = {};
     let diasComEvento = [];
@@ -28,6 +35,8 @@
     let ano = hoje.getFullYear();
     let mes = hoje.getMonth();
     let selecionado = null;
+
+    
 
     function chave(data) {
         return [
@@ -52,6 +61,7 @@
     function irParaLogin() {
         window.location.replace('/admin/login.html');
     }
+
 
     function expandirEvento(evento) {
         if (!evento.data_inicio) return;
@@ -83,6 +93,7 @@
         }
     }
 
+
     async function carregarEventos() {
         const todos = [];
         let pagina = 1;
@@ -102,6 +113,8 @@
             eventos.sort((a, b) => a.ordemHora.localeCompare(b.ordemHora)));
         diasComEvento = Object.keys(porDia).sort();
     }
+
+
 
     function escolherDiaInicial() {
         const prefixo = `${ano}-${String(mes + 1).padStart(2, '0')}-`;
@@ -165,19 +178,16 @@
         const local = criar('p', 'evento__local');
         local.append(criar('span', 'material-symbols-outlined', 'location_on'), evento.local || 'Local não informado');
 
+  
         const acoes = criar('div', 'evento__acoes');
 
-        const editar = criar('a', 'evento__acao');
+        const editar = criar('a', 'evento__acao', 'Editar');
         editar.href = `/admin/pages/editar-evento.html?id=${evento.id}`;
-        editar.title = 'Editar evento';
         editar.setAttribute('aria-label', `Editar: ${evento.titulo}`);
-        editar.append(criar('span', 'material-symbols-outlined', 'edit'));
 
-        const arquivar = criar('button', 'evento__acao');
+        const arquivar = criar('button', 'evento__acao', 'Arquivar');
         arquivar.type = 'button';
-        arquivar.title = 'Arquivar evento';
         arquivar.setAttribute('aria-label', `Arquivar: ${evento.titulo}`);
-        arquivar.append(criar('span', 'material-symbols-outlined', 'inventory_2'));
         arquivar.addEventListener('click', () => pedirArquivamento(evento));
 
         acoes.append(editar, arquivar);
@@ -220,6 +230,8 @@
         atualizarSetasDia();
     }
 
+
+
     function selecionarDia(data) {
         selecionado = data;
         redesenhar();
@@ -243,12 +255,9 @@
         selecionarDia(destino);
     }
 
-    function alternarModoEdicao() {
-        const ligado = painel.classList.toggle('modo-edicao');
-        botaoEditar.setAttribute('aria-pressed', String(ligado));
-        document.getElementById('botao-editar-texto').textContent = ligado ? 'Concluir' : 'Editar';
-        document.getElementById('botao-editar-icone').textContent = ligado ? 'check' : 'edit';
-    }
+
+
+
 
     function pedirArquivamento(evento) {
         eventoParaArquivar = evento;
@@ -264,6 +273,7 @@
         mensagem.textContent = '';
 
         try {
+           
             await apiRequest(`/admin/evento/${eventoParaArquivar.id}`, { method: 'PUT', body: { status: 'arquivada' } });
             modal.close();
             await carregarEventos();
@@ -276,6 +286,78 @@
         }
     }
 
+
+function formatarDataCurta(texto) {
+    const partes = String(texto || '').slice(0, 10).split('-');
+    if (partes.length !== 3) return '';
+    const [a, m, d] = partes;
+    return `${d}/${m}/${a}`;
+}
+
+function desenharArquivados() {
+    const termo = modalBusca.value.trim().toLowerCase();
+    const filtrados = termo
+        ? listaArquivados.filter(e => e.titulo.toLowerCase().includes(termo))
+        : listaArquivados;
+
+    modalVazio.hidden = filtrados.length > 0;
+    modalVazio.textContent = listaArquivados.length ? 'Nenhum evento encontrado.' : 'Nenhum evento arquivado.';
+
+
+    modalItens.replaceChildren(...filtrados.map(evento => {
+        const li = criar('li');
+        const link = criar('a', 'modal__item');
+        link.href = `/admin/pages/editar-evento.html?id=${evento.id}`;
+        link.setAttribute('aria-label', `Editar: ${evento.titulo}`);
+
+        const textos = criar('span', 'modal__item-textos');
+        textos.append(criar('span', 'modal__item-titulo', evento.titulo));
+        const data = formatarDataCurta(evento.data_inicio);
+        if (data) textos.append(criar('span', 'modal__item-data', `evento em ${data}`));
+
+        const lapis = criar('span', 'material-symbols-outlined', 'edit');
+        lapis.setAttribute('aria-hidden', 'true');
+
+        link.append(textos, lapis);
+        li.append(link);
+        return li;
+    }));
+}
+
+async function abrirArquivados() {
+    listaArquivados = [];
+    modalBusca.value = '';
+    modalBusca.hidden = true;
+    modalItens.replaceChildren();
+    modalVazio.hidden = true;
+    modalLista.showModal();
+
+    try {
+        const todos = [];
+        let pagina = 1;
+        let totalPaginas = 1;
+
+        do {
+            const consulta = new URLSearchParams({ status: 'arquivada', limite: 50, pagina });
+            const dados = await apiRequest(`/admin/evento?${consulta}`);
+            todos.push(...(Array.isArray(dados) ? dados : dados.itens || []));
+            totalPaginas = dados.paginacao ? dados.paginacao.totalPaginas : 1;
+            pagina++;
+        } while (pagina <= totalPaginas && pagina <= 40);
+
+
+        listaArquivados = todos.sort((a, b) =>
+            String(b.data_inicio).localeCompare(String(a.data_inicio)) || b.id - a.id);
+
+        modalBusca.hidden = listaArquivados.length < 6;
+        desenharArquivados();
+    } catch (erro) {
+        modalVazio.textContent = erro.message || 'Não foi possível carregar a lista.';
+        modalVazio.hidden = false;
+    }
+}
+
+
     async function exigirAdministrador() {
         if (!localStorage.getItem('token')) {
             irParaLogin();
@@ -283,6 +365,7 @@
         }
 
         try {
+  
             await apiRequest('/admin/administradores');
             return true;
         } catch (erro) {
@@ -300,9 +383,15 @@
         botaoMesProximo.addEventListener('click', () => irParaMes(1));
         botaoDiaAnterior.addEventListener('click', () => irParaDia(-1));
         botaoDiaProximo.addEventListener('click', () => irParaDia(1));
-        botaoEditar.addEventListener('click', alternarModoEdicao);
+        
         botaoArquivarCancelar.addEventListener('click', () => modal.close());
         botaoArquivarConfirmar.addEventListener('click', arquivarEvento);
+        botaoArquivados.addEventListener('click', abrirArquivados);
+        modalBusca.addEventListener('input', desenharArquivados);
+        document.querySelector('#modal-lista .modal__fechar').addEventListener('click', () => modalLista.close());
+        modalLista.addEventListener('click', evento => {
+            if (evento.target === modalLista) modalLista.close(); 
+        });
 
         try {
             await carregarEventos();
@@ -311,6 +400,7 @@
             lista.replaceChildren(criar('p', 'vazio', 'Não foi possível carregar a agenda. Tente novamente mais tarde.'));
             return;
         }
+
 
         const pedido = new URLSearchParams(window.location.search).get('data');
         if (pedido && /^\d{4}-\d{2}-\d{2}$/.test(pedido)) {

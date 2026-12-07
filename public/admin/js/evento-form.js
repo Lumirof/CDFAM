@@ -1,3 +1,4 @@
+
 const token = localStorage.getItem('token');
 if (!token) window.location.replace('/admin/login.html');
 
@@ -7,6 +8,7 @@ const edicao = form.dataset.modo === 'editar';
 const params = new URLSearchParams(window.location.search);
 const idEdicao = Number(params.get('id')) || null;
 const ROTULO_STATUS = { rascunho: 'Rascunho', publicada: 'Publicado', arquivada: 'Arquivado', despublicada: 'Despublicado' };
+let statusAtual = null;
 
 const campo = id => document.getElementById(id);
 const botaoSalvar = form.querySelector('button[type="submit"]');
@@ -14,6 +16,7 @@ const botaoSalvar = form.querySelector('button[type="submit"]');
 if (edicao && !idEdicao) window.location.replace('/admin/pages/agenda.html');
 
 function mostrarMensagem(texto, tipo = '') { mensagem.textContent = texto; mensagem.className = `mensagem ${tipo}`; }
+
 
 function atualizarDiaInteiro() {
   const diaInteiro = campo('dia_inteiro').checked;
@@ -41,6 +44,7 @@ async function carregarCategorias() {
   }
 }
 
+
 const parteData = texto => (texto || '').substring(0, 10);
 const parteHora = texto => (texto || '').substring(11, 16);
 
@@ -61,6 +65,8 @@ async function preencherEdicao() {
     atualizarDiaInteiro();
 
     campo('situacao').textContent = `Situação atual: ${ROTULO_STATUS[evento.status] || evento.status}`;
+    statusAtual = evento.status;
+if (statusAtual !== 'publicada') botaoSalvar.textContent = 'Republicar evento';
   } catch (erro) {
     mostrarMensagem(erro.message || 'Não foi possível carregar o evento.', 'erro');
     botaoSalvar.disabled = true;
@@ -83,6 +89,7 @@ form.addEventListener('submit', async event => {
   if (!titulo) { mostrarMensagem('Informe o título do evento.', 'erro'); return; }
   if (!categoriaId) { mostrarMensagem('Escolha uma categoria.', 'erro'); return; }
   if (!dataInicio) { mostrarMensagem('Informe a data de início.', 'erro'); return; }
+
 
   const inicio = `${dataInicio} ${diaInteiro ? '00:00' : (horaInicio || '00:00')}`;
   let fim = null;
@@ -107,7 +114,7 @@ form.addEventListener('submit', async event => {
     publico_alvo: campo('publico_alvo').value.trim(),
     descricao: campo('descricao').value.trim()
   };
-
+  if (edicao && statusAtual && statusAtual !== 'publicada') dados.status = 'publicada';
   botaoSalvar.disabled = true;
   mostrarMensagem('Salvando evento...');
 
@@ -121,6 +128,7 @@ form.addEventListener('submit', async event => {
     botaoSalvar.disabled = false;
   }
 });
+
 
 const dataPedida = params.get('data');
 if (!edicao && /^\d{4}-\d{2}-\d{2}$/.test(dataPedida || '')) campo('data_inicio').value = dataPedida;

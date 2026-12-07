@@ -3,6 +3,11 @@ const LIMITE_NOTICIAS = 7;
 let paginaAtual = 1;
 let totalPaginas = 1;
 
+let noticias = [];           
+let destaqueId = null;       
+const detalhes = new Map();  
+let pedidoDestaque = 0;      
+
 const destaqueContainer = document.getElementById('noticia-destaque');
 const listaContainer = document.getElementById('lista-noticias');
 const mensagem = document.getElementById('mensagem-noticias');
@@ -23,14 +28,16 @@ function criarTexto(tag, classe, texto) {
     return elemento;
 }
 
-function criarLink(noticia) {
-    const link = document.createElement('a');
 
-    link.href = `/pages/noticia.html?slug=${encodeURIComponent(noticia.slug)}`;
-    link.textContent = noticia.titulo;
-
-    return link;
+function paragrafos(texto) {
+    return String(texto || '')
+        .split(/\n+/)
+        .map(linha => linha.trim())
+        .filter(Boolean)
+        .map(linha => criarTexto('p', '', linha));
 }
+
+
 
 function montarDestaque(noticia) {
     const article = document.createElement('article');
@@ -39,36 +46,85 @@ function montarDestaque(noticia) {
     const imagem = document.createElement('div');
     imagem.className = 'destaque__imagem';
 
-    const titulo = criarTexto('h2', 'destaque__titulo', noticia.titulo);
+    
+    const banners = (noticia.imagens || []).filter(img => img.legenda !== 'Miniatura');
+    const fotos = banners.length ? banners : (noticia.imagens || []);
 
-    const categoria = criarTexto(
-        'span',
-        'destaque__categoria',
-        `Em: ${noticia.categoria_nome}`
+    if (fotos.length) {
+        const foto = document.createElement('img');
+        foto.alt = noticia.titulo;
+        let atual = 0;
+        const mostrar = () => { foto.src = fotos[atual].arquivo_url; };
+        mostrar();
+        imagem.append(foto);
+
+        if (fotos.length > 1) {
+            const anterior = criarTexto('button', 'destaque__seta destaque__seta--esquerda', '‹');
+            const proxima = criarTexto('button', 'destaque__seta destaque__seta--direita', '›');
+            anterior.type = proxima.type = 'button';
+            anterior.setAttribute('aria-label', 'Imagem anterior');
+            proxima.setAttribute('aria-label', 'Próxima imagem');
+            anterior.addEventListener('click', () => {
+                atual = (atual - 1 + fotos.length) % fotos.length;
+                mostrar();
+            });
+            proxima.addEventListener('click', () => {
+                atual = (atual + 1) % fotos.length;
+                mostrar();
+            });
+            imagem.append(anterior, proxima);
+        }
+    }
+
+    imagem.append(
+        criarTexto('h2', 'destaque__titulo', noticia.titulo),
+        criarTexto('span', 'destaque__categoria', `Em: ${noticia.categoria_nome}`)
     );
-
-    imagem.append(titulo, categoria);
-
-    const resumo = criarTexto('p', '', noticia.resumo);
-
-    const link = criarLink(noticia);
-    link.className = 'botao';
-    link.textContent = 'Leia a notícia completa';
 
     article.append(imagem);
 
-    if (noticia.resumo) {
-        article.append(resumo);
-    }
-
-    article.append(link);
+    
+    const textos = paragrafos(noticia.conteudo || noticia.resumo);
+    article.append(...textos);
 
     return article;
 }
 
+async function mostrarDestaque() {
+    const noticia = noticias.find(item => item.id === destaqueId);
+    const pedido = ++pedidoDestaque;
+
+    if (!noticia) {
+        destaqueContainer.replaceChildren();
+        return;
+    }
+
+    const completa = detalhes.get(noticia.slug);
+    destaqueContainer.replaceChildren(montarDestaque(completa || noticia));
+
+    if (completa) return;
+
+    try {
+        const detalhe = await apiRequest(`/noticias/${encodeURIComponent(noticia.slug)}`);
+        detalhes.set(noticia.slug, detalhe);
+
+        if (pedido !== pedidoDestaque) return;
+        destaqueContainer.replaceChildren(montarDestaque(detalhe));
+    } catch (erro) {
+        
+        console.error('Erro ao carregar a notícia em destaque:', erro);
+    }
+}
+
+
+
 function montarCard(noticia) {
     const article = document.createElement('article');
-    article.className = 'card';
+    article.className = 'card card--clicavel';
+    article.dataset.id = noticia.id;
+    article.tabIndex = 0;
+    article.setAttribute('role', 'button');
+    article.setAttribute('aria-label', `Ver a notícia: ${noticia.titulo}`);
 
     const imagem = document.createElement('div');
     imagem.className = 'card__imagem';
@@ -84,21 +140,54 @@ function montarCard(noticia) {
     const corpo = document.createElement('div');
     corpo.className = 'card__corpo';
 
-    const titulo = document.createElement('h2');
-    titulo.append(criarLink(noticia));
-
-    const resumo = criarTexto('p', '', noticia.resumo);
-
-    corpo.append(titulo);
+    corpo.append(criarTexto('h2', '', noticia.titulo));
 
     if (noticia.resumo) {
-        corpo.append(resumo);
+        corpo.append(criarTexto('p', '', noticia.resumo));
     }
 
     article.append(imagem, corpo);
 
     return article;
 }
+
+function renderizarLista() {
+    const cards = noticias
+        .filter(noticia => noticia.id !== destaqueId)
+        .map(montarCard);
+
+    listaContainer.replaceChildren(...cards);
+}
+
+
+function destacar(id) {
+    if (!id || id === destaqueId) return;
+
+    destaqueId = id;
+    renderizarLista();
+    mostrarDestaque();
+
+    destaqueContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function idDoCard(evento) {
+    const card = evento.target.closest('.card--clicavel');
+    return card ? Number(card.dataset.id) : null;
+}
+
+listaContainer.addEventListener('click', evento => destacar(idDoCard(evento)));
+
+listaContainer.addEventListener('keydown', evento => {
+    if (evento.key !== 'Enter' && evento.key !== ' ') return;
+
+    const id = idDoCard(evento);
+    if (!id) return;
+
+    evento.preventDefault();
+    destacar(id);
+});
+
+
 
 async function carregarNoticias() {
     mensagem.textContent = 'Carregando notícias...';
@@ -111,28 +200,17 @@ async function carregarNoticias() {
             `/noticias?pagina=${paginaAtual}&limite=${LIMITE_NOTICIAS}`
         );
 
-        const noticias = dados.itens || [];
+        noticias = dados.itens || [];
         const paginacao = dados.paginacao;
 
         totalPaginas = paginacao.totalPaginas;
 
-        const noticiaDestaque = noticias.find(
-            noticia => noticia.destaque
-        );
+       
+        const inicial = noticias.find(noticia => noticia.destaque) || noticias[0];
+        destaqueId = inicial ? inicial.id : null;
 
-        if (noticiaDestaque) {
-            destaqueContainer.append(
-                montarDestaque(noticiaDestaque)
-            );
-        }
-
-        const outrasNoticias = noticias.filter(
-            noticia => noticia.id !== noticiaDestaque?.id
-        );
-
-        outrasNoticias.forEach(noticia => {
-            listaContainer.append(montarCard(noticia));
-        });
+        renderizarLista();
+        mostrarDestaque();
 
         if (noticias.length === 0) {
             mensagem.textContent = 'Nenhuma notícia publicada no momento.';

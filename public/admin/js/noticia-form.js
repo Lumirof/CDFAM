@@ -1,3 +1,4 @@
+
 const token = localStorage.getItem('token');
 if (!token) window.location.replace('/admin/login.html');
 
@@ -6,14 +7,16 @@ const mensagem = document.getElementById('mensagem-form');
 const edicao = form.dataset.modo === 'editar';
 const idEdicao = Number(new URLSearchParams(window.location.search).get('id')) || null;
 const ROTULO_STATUS = { rascunho: 'Rascunho', publicada: 'Publicada', arquivada: 'Arquivada', despublicada: 'Despublicada' };
+
 const CONTEUDO_RASCUNHO = '(Rascunho sem conteúdo)';
 
 let statusEnvio = 'publicada';
-let imagensOriginais = [];
+let imagensOriginais = []; 
 
 if (edicao && !idEdicao) window.location.replace('/admin/pages/noticias.html');
 
 function mostrarMensagem(texto, tipo = '') { mensagem.textContent = texto; mensagem.className = `mensagem ${tipo}`; }
+
 
 function enderecoValido(texto) {
   if (texto.startsWith('/')) return true;
@@ -21,6 +24,7 @@ function enderecoValido(texto) {
 }
 
 function botoesEnvio() { return form.querySelectorAll('button[type="submit"]'); }
+
 
 function separarImagens(imagens) {
   const miniatura = imagens.find(imagem => imagem.legenda === 'Miniatura');
@@ -43,6 +47,7 @@ async function carregarCategorias() {
     mostrarMensagem(erro.message || 'Erro ao carregar categorias.', 'erro');
   }
 }
+
 
 async function preencherEdicao() {
   try {
@@ -70,6 +75,7 @@ async function preencherEdicao() {
   }
 }
 
+
 async function criarImagens(noticiaId, titulo, imagens) {
   const criadas = [];
   try {
@@ -86,6 +92,7 @@ async function criarImagens(noticiaId, titulo, imagens) {
     throw erro;
   }
 }
+
 
 async function substituirImagens(noticiaId, titulo, novas) {
   await criarImagens(noticiaId, titulo, novas);
@@ -119,9 +126,11 @@ form.addEventListener('submit', async event => {
   let conteudo = document.getElementById('conteudo').value.trim();
 
   if (statusEnvio === 'publicada') {
+    
     if (!categoriaId) { mostrarMensagem('Escolha uma categoria para publicar.', 'erro'); return; }
     if (!conteudo) { mostrarMensagem('Escreva o conteúdo para publicar.', 'erro'); return; }
   } else {
+    
     if (!categoriaId) categoriaId = Array.from(selectCategoria.options).find(opcao => opcao.value)?.value || '';
     if (!categoriaId) { mostrarMensagem('Cadastre uma categoria antes de salvar.', 'erro'); return; }
     if (!conteudo) conteudo = CONTEUDO_RASCUNHO;
@@ -135,6 +144,7 @@ form.addEventListener('submit', async event => {
     status: statusEnvio
   };
 
+  
   const imagens = [
     ...(miniatura ? [{ arquivo_url: miniatura, legenda: 'Miniatura', ordem: 0 }] : []),
     ...banners.map((arquivo_url, indice) => ({ arquivo_url, legenda: `Banner ${indice + 1}`, ordem: indice + 1 }))
@@ -152,6 +162,7 @@ form.addEventListener('submit', async event => {
       return;
     }
 
+    
     const { miniatura: miniaturaAntiga, banners: bannersAntigos } = separarImagens(imagensOriginais);
     const mudaram = miniatura !== (miniaturaAntiga ? miniaturaAntiga.arquivo_url : '')
       || banners.join('\n') !== bannersAntigos.map(imagem => imagem.arquivo_url).join('\n');
@@ -172,12 +183,14 @@ form.addEventListener('submit', async event => {
     await criarImagens(criada.id, titulo, imagens);
     window.location.href = `/admin/pages/noticia-publicada.html?id=${criada.id}&status=${statusEnvio}`;
   } catch (erro) {
+    
     if (criada?.id) {
-      try { await apiRequest(`/admin/noticias/${criada.id}`, { method: 'DELETE' }); } catch (_) { }
+      try { await apiRequest(`/admin/noticias/${criada.id}`, { method: 'DELETE' }); } catch (_) { /* mantém o erro original */ }
     }
     mostrarMensagem(erro.message || 'Não foi possível salvar a notícia.', 'erro');
     botoesEnvio().forEach(botao => botao.disabled = false);
   }
 });
+
 
 carregarCategorias().then(() => { if (edicao && idEdicao) preencherEdicao(); });

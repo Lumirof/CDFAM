@@ -1,4 +1,6 @@
+
 (function () {
+    
     const LIMITE = 6;
 
     const TITULOS_MODAL = { rascunho: 'Rascunhos', arquivada: 'Arquivados' };
@@ -16,7 +18,7 @@
     const modalItens = document.getElementById('modal-itens');
     const modalVazio = document.getElementById('modal-vazio');
     const modalBusca = document.getElementById('modal-busca');
-    const MIN_ITENS_PARA_BUSCA = 6;
+    const MIN_ITENS_PARA_BUSCA = 6; 
     let listaModal = [];
     let textoVazioModal = '';
 
@@ -24,11 +26,14 @@
     let totalPaginas = 1;
     let itens = [];
     let destaqueId = null;
+  
     let destaqueInicial = Number(new URLSearchParams(window.location.search).get('destaque')) || null;
-    let pedidoDestaque = 0;
-    const detalhes = new Map();
-    const nomesAdmin = new Map();
-    const miniaturas = new Map();
+    let pedidoDestaque = 0; 
+    const detalhes = new Map(); 
+    const nomesAdmin = new Map(); 
+    const miniaturas = new Map(); 
+
+
 
     function criar(tag, classe, texto) {
         const el = document.createElement(tag);
@@ -41,6 +46,7 @@
         return nomesAdmin.get(noticia.autor_id) || '—';
     }
 
+
     function paragrafos(texto) {
         return String(texto || '')
             .split(/\n+/)
@@ -49,33 +55,41 @@
             .map(linha => criar('p', '', linha));
     }
 
+
     function irParaLogin() {
         window.location.replace('/admin/login.html');
     }
+
 
     async function exigirAdministrador() {
         if (!localStorage.getItem('token')) {
             irParaLogin();
             return false;
         }
-    
+
         try {
+            
             const administradores = await apiRequest('/admin/administradores');
-        
             (Array.isArray(administradores) ? administradores : [])
                 .forEach(adm => nomesAdmin.set(adm.id, adm.nome));
-        
             return true;
         } catch (erro) {
-            console.error('Erro ao verificar administrador:', erro);
+            
+            localStorage.removeItem('token');
+            localStorage.removeItem('administrador');
+            irParaLogin();
             return false;
         }
     }
+
+  
 
     function montarDestaque(noticia) {
         const article = criar('article', 'destaque');
 
         const imagem = criar('div', 'destaque__imagem');
+
+        
         const banners = (noticia.imagens || []).filter(img => img.legenda !== 'Miniatura');
         const fotos = banners.length ? banners : (noticia.imagens || []);
 
@@ -142,6 +156,8 @@
         }
     }
 
+    
+
     function criarBotaoAcao(rotulo, acao) {
         const botao = criar('button', '', rotulo);
         botao.type = 'button';
@@ -149,6 +165,8 @@
         return botao;
     }
 
+    
+    
     function montarAcoes(noticia) {
         const acoes = criar('div', 'card__acoes');
 
@@ -172,6 +190,8 @@
         imagem.append(criar('span', 'etiqueta', noticia.categoria_nome));
 
         const corpo = criar('div', 'card__corpo');
+
+       
         const titulo = criar('h2');
         const botaoTitulo = criar('button', 'card__titulo', noticia.titulo);
         botaoTitulo.type = 'button';
@@ -215,6 +235,10 @@
         listaContainer.replaceChildren(...cards);
     }
 
+   
+
+
+   
     async function carregarMiniaturas() {
         try {
             const imagens = await apiRequest('/admin/noticia-imagem');
@@ -223,6 +247,7 @@
                 if (!miniaturas.has(img.noticia_id)) miniaturas.set(img.noticia_id, img.arquivo_url);
             });
         } catch (erro) {
+            
         }
     }
 
@@ -254,6 +279,8 @@
         }
     }
 
+  
+
     function destacar(id) {
         if (id === destaqueId) return;
         destaqueId = id;
@@ -267,6 +294,7 @@
         mensagem.textContent = '';
 
         try {
+            
             await apiRequest(`/admin/noticias/${id}`, {
                 method: 'PUT',
                 body: { status }
@@ -274,6 +302,7 @@
 
             detalhes.clear();
 
+            
             if (itens.length === 1 && pagina > 1) pagina--;
 
             await carregar();
@@ -304,9 +333,13 @@
             mudarStatus(id, STATUS_DA_ACAO[acao], botao);
             return;
         }
+
+        
         destacar(id);
     }
 
+    
+    
     function formatarData(texto) {
         const partes = String(texto || '').slice(0, 10).split('-');
         if (partes.length !== 3) return '';
@@ -322,6 +355,7 @@
         modalVazio.hidden = lista.length > 0;
         modalVazio.textContent = listaModal.length ? 'Nenhuma notícia encontrada.' : textoVazioModal;
 
+        
         modalItens.replaceChildren(...lista.map(noticia => {
             const li = criar('li');
             const link = criar('a', 'modal__item');
@@ -356,6 +390,7 @@
             const consulta = new URLSearchParams({ status, pagina: 1, limite: 50 });
             const dados = await apiRequest(`/admin/noticias?${consulta}`);
 
+            
             listaModal = (dados.itens || []).slice().sort((a, b) =>
                 String(b.atualizado_em).localeCompare(String(a.atualizado_em)) || b.id - a.id);
 
@@ -377,7 +412,7 @@
 
         document.querySelector('.modal__fechar').addEventListener('click', () => modal.close());
         modal.addEventListener('click', evento => {
-            if (evento.target === modal) modal.close();
+            if (evento.target === modal) modal.close(); 
         });
 
         botaoAnterior.addEventListener('click', () => {

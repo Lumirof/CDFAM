@@ -58,14 +58,21 @@ function mostrarHorarios(servicoId) {
             periodo += ` às ${formatarHora(horario.hora_fim)}`;
         }
 
-        item.textContent = `${dia}: ${periodo}`;
+        const linhaHorario = document.createElement('span');
+        linhaHorario.className = 'horario__periodo';
+        linhaHorario.textContent = `${dia}: ${periodo}`;
+        item.appendChild(linhaHorario);
 
-        if (horario.atividade_nome) {
-            item.textContent += ` — ${horario.atividade_nome}`;
-        }
+        // Atividade e observação ficam juntas, entre parênteses, na linha de baixo.
+        const especificacao = [horario.atividade_nome, horario.observacao]
+            .filter(Boolean)
+            .join(' — ');
 
-        if (horario.observacao) {
-            item.textContent += ` (${horario.observacao})`;
+        if (especificacao) {
+            const linhaEspecificacao = document.createElement('span');
+            linhaEspecificacao.className = 'horario__especificacao';
+            linhaEspecificacao.textContent = `(${especificacao})`;
+            item.appendChild(linhaEspecificacao);
         }
 
         elementoHorarios.appendChild(item);
@@ -74,41 +81,22 @@ function mostrarHorarios(servicoId) {
 
 function mostrarAtividades(servicoId) {
     elementoAtividades.innerHTML = '';
-    elementoDetalhe.hidden = true;
-    elementoDetalhe.textContent = '';
 
     const atividadesServico = atividades.filter(
         atividade => Number(atividade.servico_id) === Number(servicoId)
     );
 
     if (atividadesServico.length === 0) {
-        elementoAtividades.textContent = 'Nenhuma atividade cadastrada.';
+        const vazio = document.createElement('li');
+        vazio.textContent = 'Nenhuma atividade cadastrada.';
+        elementoAtividades.appendChild(vazio);
         return;
     }
 
     atividadesServico.forEach(atividade => {
-        const botao = document.createElement('button');
-
-        botao.type = 'button';
-        botao.className = 'chip';
-        botao.textContent = atividade.nome;
-
-        botao.addEventListener('click', () => {
-            const botoes = elementoAtividades.querySelectorAll('button');
-
-            botoes.forEach(item => item.classList.remove('ativo'));
-            botao.classList.add('ativo');
-
-            if (atividade.mais_informacoes) {
-                elementoDetalhe.textContent = atividade.mais_informacoes;
-                elementoDetalhe.hidden = false;
-            } else {
-                elementoDetalhe.textContent = 'Não há informações adicionais para esta atividade.';
-                elementoDetalhe.hidden = false;
-            }
-        });
-
-        elementoAtividades.appendChild(botao);
+        const item = document.createElement('li');
+        item.textContent = atividade.nome;
+        elementoAtividades.appendChild(item);
     });
 }
 
