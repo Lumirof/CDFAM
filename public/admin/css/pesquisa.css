@@ -6,13 +6,12 @@
 }
 
 
-.titulo-admin { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.titulo-admin { display: flex; align-items: flex-start; justify-content: center; gap: 16px; margin-bottom: 14px; }
 .titulo-admin h1 {
   text-align: left;
   margin: 0;
   padding-bottom: 4px;
-  border-bottom: 3px solid var(--azul);
-  font-size: 22px;
+  font-size: 28px;
 }
 
 

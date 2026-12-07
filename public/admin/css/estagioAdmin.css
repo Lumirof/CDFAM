@@ -109,15 +109,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 10px;
   background: #fff;
   color: #222;
-  border: 1px dashed var(--azul);
+  border: 1px solid var(--azul);
   border-radius: 8px;
-  padding: 8px;
+  padding: 16px;
   font: inherit;
-  font-size: 13px;
+  font-size: 16px;
   cursor: pointer;
 }
+
+.btn-add-curso:hover { background: #e8f8fd; border-color: var(--azul); }
 
 .btn-add-curso .material-symbols-outlined { color: var(--azul); font-size: 20px; }
