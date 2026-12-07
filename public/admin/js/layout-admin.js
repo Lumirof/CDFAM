@@ -27,6 +27,37 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
     }
 
+    function iniciarMenuMobile() {
+        const menu = cabecalho.querySelector('.menu');
+        const abrir = cabecalho.querySelector('.menu-toggle');
+        const fundo = cabecalho.querySelector('.menu-fundo');
+        const fechar = cabecalho.querySelector('.menu__fechar');
+        if (!menu || !abrir || !fundo || !fechar) return;
+
+        function definir(aberto) {
+            menu.classList.toggle('menu--aberto', aberto);
+            fundo.classList.toggle('menu-fundo--aberto', aberto);
+            abrir.setAttribute('aria-expanded', String(aberto));
+            document.body.style.overflow = aberto ? 'hidden' : '';
+        }
+
+        abrir.addEventListener('click', () => { definir(true); fechar.focus(); });
+        fechar.addEventListener('click', () => { definir(false); abrir.focus(); });
+        fundo.addEventListener('click', () => definir(false));
+        menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => definir(false)));
+
+        document.addEventListener('keydown', (evento) => {
+            if (evento.key === 'Escape' && menu.classList.contains('menu--aberto')) {
+                definir(false);
+                abrir.focus();
+            }
+        });
+
+        window.matchMedia('(min-width: 901px)').addEventListener('change', (e) => {
+            if (e.matches) definir(false);
+        });
+    }
+
     if (cabecalho) {
         const paginaAtual = window.location.pathname.split('/').pop();
         const links = [
@@ -39,6 +70,10 @@ document.addEventListener('DOMContentLoaded', () => {
         cabecalho.innerHTML = `
             <header class="topo">
                 <div class="topo__barra">
+                    <button type="button" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
+                        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+                    </button>
+
                     <a href="index.html" class="logo" aria-label="Painel administrativo">
                         <img src="../../assets/CDFAMLOGO.svg" alt="CDFAM">
                     </a>
@@ -46,11 +81,16 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="usuario--admin">
                         <span class="material-symbols-outlined" aria-hidden="true">account_circle</span>
                         <span class="usuario__nome"></span>
-                        <button type="button" id="botao-sair">Sair</button>
+                        <button type="button" id="botao-sair" data-sair>Sair</button>
                     </div>
                 </div>
 
-                <nav class="menu" aria-label="Administração"></nav>
+                <div class="menu-fundo"></div>
+                <nav class="menu" id="menu-principal" aria-label="Administração">
+                    <button type="button" class="menu__fechar" aria-label="Fechar menu">
+                        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+                    </button>
+                </nav>
             </header>
         `;
 
@@ -63,16 +103,27 @@ document.addEventListener('DOMContentLoaded', () => {
             menu.append(a);
         });
 
-        cabecalho.querySelector('.usuario__nome').textContent =
-            (administrador && administrador.nome) || 'Administrador';
+        menu.insertAdjacentHTML('beforeend', `
+            <div class="menu__usuario">
+                <span class="usuario__nome"></span>
+                <button type="button" class="botao-sair-menu" data-sair>Sair</button>
+            </div>
+        `);
 
-        document.getElementById('botao-sair').addEventListener('click', sairDaSessao);
+        const nome = (administrador && administrador.nome) || 'Administrador';
+        cabecalho.querySelectorAll('.usuario__nome').forEach(el => { el.textContent = nome; });
+
+        cabecalho.querySelectorAll('[data-sair]').forEach(botao => {
+            botao.addEventListener('click', sairDaSessao);
+        });
+
+        iniciarMenuMobile();
     }
 
     if (rodape) {
         rodape.innerHTML = `
             <footer class="rodape">
-            <div class="rodape__contatos">
+                <div class="rodape__contatos">
 
                     <div class="contato">
                         <span class="material-symbols-outlined" aria-hidden="true">
@@ -101,6 +152,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
 
                 </div>
+
                 <div class="rodape__marca">
                     <span>CDFAM</span>
                     <span class="ponto">•</span>
