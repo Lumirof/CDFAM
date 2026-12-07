@@ -20,6 +20,7 @@
 
 .evento__acoes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 8px; }
 
+
 .evento__acao,
 .botao-admin.botao-admin--pequeno {
   display: inline-flex;
@@ -44,30 +45,23 @@
 .botao-admin--pequeno .material-symbols-outlined { font-size: 15px; line-height: 1; }
 
 
+.agenda__lateral { display: grid; gap: 12px; min-width: 0; }
 .agenda-novo {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  width: max-content;
-  margin: 44px auto 8px;
-  color: var(--texto);
-  font-size: 14px;
-  text-decoration: none;
-}
-.agenda-novo__icone {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--azul);
-  color: var(--branco);
-  font-size: 26px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background-color .2s ease, transform .2s ease;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 1px solid var(--azul);
+  border-radius: 12px;
+  background: var(--branco);
+  color: var(--texto);
+  font: 500 14px "Inter", Arial, sans-serif;
+  text-decoration: none;
+  transition: background-color .2s ease;
 }
-.agenda-novo:hover .agenda-novo__icone { background: var(--azul-escuro); transform: scale(1.08); }
+.agenda-novo__icone { font-size: 24px; color: var(--azul); }
+.agenda-novo:hover { background: #f3fbfe; }
 
 .mensagem-agenda { min-height: 18px; text-align: center; font-size: 13px; color: #b42318; }
 
