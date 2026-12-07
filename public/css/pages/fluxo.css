@@ -117,16 +117,17 @@ html { scroll-behavior: smooth; scroll-padding-top: 180px; }
   display: block;
   max-width: 900px;
   margin: 0 auto;
-  padding: 24px 22px;
-  background: var(--cor);
-  color: #000;
-  font-size: 24px;
-  border-radius: 8px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, .2);
-  transition: transform .2s ease, box-shadow .2s ease;
+  padding: 12px 18px;
+  background: #fff;
+  border: 1px solid var(--azul);
+  color: var(--texto);
+  font-size: 16px;
+  text-align: center;
+  border-radius: 12px;
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, border-color .2s ease;
 }
 .botao-form:hover,
-.botao-form:focus-visible { transform: translateY(-4px) scale(1.01); box-shadow: 0 12px 22px rgba(0, 0, 0, .25); }
+.botao-form:focus-visible { background: #f3fbfe; border-color: var(--azul-escuro); transform: translateY(-4px) scale(1.01); box-shadow: 0 12px 22px rgba(0, 0, 0, .25); }
 
 .programas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 32px; max-width: 900px; margin: 0 auto; }
 .programa { padding: 24px 26px 20px; transition: transform .2s ease, box-shadow .2s ease; }
@@ -195,7 +196,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 180px; }
   .abas { gap: 16px; }
   .aba { padding-right: 8px; }
   .aba--ativa { padding-right: 8px; }
-  .botao-form { font-size: 18px; }
+  .botao-form { font-size: 15px; }
   .artigo { flex-direction: column; align-items: flex-start; }
   .bloco > h2 { font-size: 18px; }
 }

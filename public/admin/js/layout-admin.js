@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const paginaAtual = window.location.pathname.split('/').pop();
         const links = [
             { href: 'noticias.html', texto: 'Notícias', grupo: ['noticias.html', 'nova-noticia.html', 'editar-noticia.html', 'noticia-publicada.html'] },
-            { href: 'solicitacaoAtividade.html', texto: 'Solicitação e Atividades', grupo: ['solicitacaoAtividade.html'] },
+            { href: 'solicitacaoAtividade.html', texto: 'Solicitação e Atividades', grupo: ['solicitacaoAtividade.html', 'extensao-admin.html', 'estagioAdmin.html', 'pesquisa.html', 'visitas-admin.html', 'salas-admin.html'] },
             { href: 'servicos.html', texto: 'Serviços', grupo: ['servicos.html'] },
             { href: 'agenda.html', texto: 'Nossa Agenda', grupo: ['agenda.html', 'novo-evento.html', 'editar-evento.html'] }
         ];
