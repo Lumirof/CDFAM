@@ -31,11 +31,11 @@ async function apiRequest(endpoint, options = {}) {
             ? await resposta.json()
             : null;
 
-        if (resposta.status === 401) {
+        if (resposta.status === 401 && !endpoint.startsWith('/auth/')) {
             localStorage.removeItem('token');
             localStorage.removeItem('administrador');
 
-            window.location.href = '/admin/pages/login.html';
+            window.location.href = '/admin/login.html';
 
             throw new Error('Sua sessão expirou. Faça login novamente.');
         }

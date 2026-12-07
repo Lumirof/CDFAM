@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
         cabecalho.innerHTML = `
             <header class="topo">
                 <div class="topo__barra">
-                    <a href="../pages/index.html" class="logo" aria-label="CDFAM - Início">
+                    <a href="../index.html" class="logo" aria-label="CDFAM - Início">
                         <img src="../assets/CDFAMLOGO.svg" alt="CDFAM">
                     </a>
 

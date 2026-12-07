@@ -1,9 +1,3 @@
-/*
- * Formulário de evento da agenda. Serve para duas telas:
- *   - novo-evento.html   → cria um evento (aceita ?data=AAAA-MM-DD para já vir com o dia escolhido)
- *   - editar-evento.html → (tem data-modo="editar" no <form> e ?id=NUMERO na URL) edita um evento existente
- * Ao salvar volta para a agenda (admin/pages/agenda.html) já no dia do evento.
- */
 const token = localStorage.getItem('token');
 if (!token) window.location.replace('/admin/login.html');
 
@@ -21,7 +15,6 @@ if (edicao && !idEdicao) window.location.replace('/admin/pages/agenda.html');
 
 function mostrarMensagem(texto, tipo = '') { mensagem.textContent = texto; mensagem.className = `mensagem ${tipo}`; }
 
-// Evento de dia inteiro não tem hora.
 function atualizarDiaInteiro() {
   const diaInteiro = campo('dia_inteiro').checked;
   ['hora_inicio', 'hora_fim'].forEach(id => {
@@ -48,13 +41,12 @@ async function carregarCategorias() {
   }
 }
 
-// "2026-11-10 10:00:00" -> data "2026-11-10" e hora "10:00"
 const parteData = texto => (texto || '').substring(0, 10);
 const parteHora = texto => (texto || '').substring(11, 16);
 
 async function preencherEdicao() {
   try {
-    const evento = await apiAdmin(`/admin/evento/${idEdicao}`);
+    const evento = await apiRequest(`/admin/evento/${idEdicao}`);
 
     campo('titulo').value = evento.titulo || '';
     campo('categoria_id').value = String(evento.categoria_id);
@@ -92,8 +84,6 @@ form.addEventListener('submit', async event => {
   if (!categoriaId) { mostrarMensagem('Escolha uma categoria.', 'erro'); return; }
   if (!dataInicio) { mostrarMensagem('Informe a data de início.', 'erro'); return; }
 
-  // Início: dia inteiro começa à meia-noite. Fim (opcional): só a data = até o fim desse dia;
-  // só a hora = no mesmo dia do início.
   const inicio = `${dataInicio} ${diaInteiro ? '00:00' : (horaInicio || '00:00')}`;
   let fim = null;
   if (diaInteiro) {
@@ -122,8 +112,8 @@ form.addEventListener('submit', async event => {
   mostrarMensagem('Salvando evento...');
 
   try {
-    if (edicao) await apiAdmin(`/admin/evento/${idEdicao}`, { method: 'PUT', body: dados });
-    else await apiAdmin('/admin/evento', { method: 'POST', body: { ...dados, status: 'publicada' } });
+    if (edicao) await apiRequest(`/admin/evento/${idEdicao}`, { method: 'PUT', body: dados });
+    else await apiRequest('/admin/evento', { method: 'POST', body: { ...dados, status: 'publicada' } });
 
     window.location.href = `/admin/pages/agenda.html?data=${dataInicio}`;
   } catch (erro) {
@@ -132,7 +122,6 @@ form.addEventListener('submit', async event => {
   }
 });
 
-// A data vem do dia que estava selecionado na agenda.
 const dataPedida = params.get('data');
 if (!edicao && /^\d{4}-\d{2}-\d{2}$/.test(dataPedida || '')) campo('data_inicio').value = dataPedida;
 

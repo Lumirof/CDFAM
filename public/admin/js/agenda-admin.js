@@ -1,12 +1,3 @@
-/*
- * Agenda do ADMINISTRADOR (admin/pages/agenda.html).
- *
- * Mesmo calendário da página pública (public/pages/nossa-agenda.html), só que:
- *   - mostra só os EVENTOS da tabela evento (ações de extensão ficam de fora);
- *   - botão "Editar" liga o modo edição: cada evento do dia ganha lápis (editar) e arquivo (arquivar);
- *   - "Adicionar novo" abre o formulário de evento já com o dia selecionado.
- * Sem login válido, quem abre esta página é mandado para o login.
- */
 (function () {
     const MESES = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric' });
     const DATA_FORMATADA = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
@@ -38,8 +29,6 @@
     let mes = hoje.getMonth();
     let selecionado = null;
 
-    /* ---------- utilidades ---------- */
-
     function chave(data) {
         return [
             data.getFullYear(),
@@ -64,9 +53,6 @@
         window.location.replace('/admin/login.html');
     }
 
-    /* ---------- dados ---------- */
-
-    // Um evento de vários dias aparece em todos os dias dele.
     function expandirEvento(evento) {
         if (!evento.data_inicio) return;
 
@@ -97,7 +83,6 @@
         }
     }
 
-    // Traz todos os eventos publicados (a API entrega no máximo 50 por página).
     async function carregarEventos() {
         const todos = [];
         let pagina = 1;
@@ -105,7 +90,7 @@
 
         do {
             const consulta = new URLSearchParams({ status: 'publicada', limite: 50, pagina });
-            const dados = await apiAdmin(`/admin/evento?${consulta}`);
+            const dados = await apiRequest(`/admin/evento?${consulta}`);
             todos.push(...(Array.isArray(dados) ? dados : dados.itens || []));
             totalPaginas = dados.paginacao ? dados.paginacao.totalPaginas : 1;
             pagina++;
@@ -117,8 +102,6 @@
             eventos.sort((a, b) => a.ordemHora.localeCompare(b.ordemHora)));
         diasComEvento = Object.keys(porDia).sort();
     }
-
-    /* ---------- desenho ---------- */
 
     function escolherDiaInicial() {
         const prefixo = `${ano}-${String(mes + 1).padStart(2, '0')}-`;
@@ -182,7 +165,6 @@
         const local = criar('p', 'evento__local');
         local.append(criar('span', 'material-symbols-outlined', 'location_on'), evento.local || 'Local não informado');
 
-        // Lápis e arquivo só aparecem no modo edição (ver .modo-edicao no CSS).
         const acoes = criar('div', 'evento__acoes');
 
         const editar = criar('a', 'evento__acao');
@@ -238,8 +220,6 @@
         atualizarSetasDia();
     }
 
-    /* ---------- navegação ---------- */
-
     function selecionarDia(data) {
         selecionado = data;
         redesenhar();
@@ -263,8 +243,6 @@
         selecionarDia(destino);
     }
 
-    /* ---------- edição ---------- */
-
     function alternarModoEdicao() {
         const ligado = painel.classList.toggle('modo-edicao');
         botaoEditar.setAttribute('aria-pressed', String(ligado));
@@ -286,8 +264,7 @@
         mensagem.textContent = '';
 
         try {
-            // O backend junta com os dados que já existem, então basta mandar o status.
-            await apiAdmin(`/admin/evento/${eventoParaArquivar.id}`, { method: 'PUT', body: { status: 'arquivada' } });
+            await apiRequest(`/admin/evento/${eventoParaArquivar.id}`, { method: 'PUT', body: { status: 'arquivada' } });
             modal.close();
             await carregarEventos();
             redesenhar();
@@ -299,8 +276,6 @@
         }
     }
 
-    /* ---------- início ---------- */
-
     async function exigirAdministrador() {
         if (!localStorage.getItem('token')) {
             irParaLogin();
@@ -308,8 +283,7 @@
         }
 
         try {
-            // Rota protegida que já existe: com token inválido ela responde 401.
-            await apiAdmin('/admin/administradores');
+            await apiRequest('/admin/administradores');
             return true;
         } catch (erro) {
             localStorage.removeItem('token');
@@ -338,7 +312,6 @@
             return;
         }
 
-        // ?data=AAAA-MM-DD: volta do formulário já no dia do evento salvo.
         const pedido = new URLSearchParams(window.location.search).get('data');
         if (pedido && /^\d{4}-\d{2}-\d{2}$/.test(pedido)) {
             const data = dataDe(pedido);

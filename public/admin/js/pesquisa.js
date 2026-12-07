@@ -1,5 +1,5 @@
 (function () {
-    const PAGINA_LOGIN = '/admin/pages/login.html';
+    const PAGINA_LOGIN = '/admin/login.html';
     const CORES = ['cor-verde', 'cor-roxo', 'cor-petroleo', 'cor-amarelo', 'cor-azul'];
 
     const el = (id) => document.getElementById(id);

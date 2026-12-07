@@ -1,9 +1,3 @@
-/*
- * Estilos exclusivos da agenda do ADMIN (admin/pages/agenda.html).
- * Vêm DEPOIS de css/global.css e css/pages/nossa-agenda.css, que dão a base do calendário.
- */
-
-/* ===== Botão "Editar" (liga/desliga o modo edição) ===== */
 .agenda-barra { display: flex; justify-content: flex-end; margin: -8px 0 10px; }
 
 .botao-editar {
@@ -22,7 +16,6 @@
 .botao-editar:hover { background: var(--azul-escuro); }
 .botao-editar .material-symbols-outlined { font-size: 12px; }
 
-/* ===== Cards de evento no modo edição ===== */
 .evento__acoes { display: none; }
 .modo-edicao .evento__acoes { display: flex; justify-content: flex-end; gap: 6px; margin-top: 8px; }
 
@@ -46,7 +39,6 @@
 .evento__acao:hover { background: var(--azul); color: var(--branco); }
 .evento__acao .material-symbols-outlined { font-size: 15px; }
 
-/* ===== Adicionar novo ===== */
 .agenda-novo {
   display: flex;
   flex-direction: column;
@@ -74,7 +66,6 @@
 
 .mensagem-agenda { min-height: 18px; text-align: center; font-size: 13px; color: #b42318; }
 
-/* ===== Pop-up de confirmação (arquivar) ===== */
 .botao-admin {
   border: 1px solid var(--azul);
   background: var(--fundo);
@@ -102,7 +93,6 @@
 .modal-confirmar p { font-size: 13px; line-height: 1.45; color: var(--texto); }
 .modal-confirmar__acoes { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
 
-/* ===== Formulário de evento (novo-evento / editar-evento) ===== */
 .linha-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .campo-form--marcar label { display: flex; align-items: center; gap: 8px; cursor: pointer; margin: 0; }
 .campo-form--marcar input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--azul); }
