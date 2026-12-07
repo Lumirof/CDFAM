@@ -81,6 +81,8 @@ a {
 
 .login__icone span {
   font-size: 90px;
+  /* espessura do traço do ícone: 100 (fino) a 700 (grosso); o padrão é 400 */
+  font-variation-settings: "wght" 300;
 }
 
 .login h1 {
