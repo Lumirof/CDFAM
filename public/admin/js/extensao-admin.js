@@ -121,7 +121,7 @@ async function carregarAcoes() {
 
     try {
 
-        const resposta = await apiAdmin(
+        const resposta = await apiRequest(
             "/admin/extensao?limite=50"
         );
 
@@ -132,7 +132,7 @@ async function carregarAcoes() {
 
         for (let pagina = 2; pagina <= totalPaginas; pagina++) {
 
-            const proxima = await apiAdmin(
+            const proxima = await apiRequest(
                 `/admin/extensao?limite=50&pagina=${pagina}`
             );
 
