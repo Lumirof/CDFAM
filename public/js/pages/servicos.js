@@ -169,3 +169,4 @@ async function carregarServicos() {
 }
 
 carregarServicos();
+iniciarBanner('banner');
