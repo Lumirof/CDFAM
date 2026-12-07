@@ -1,16 +1,6 @@
-/*
- * Página de notícias do ADMINISTRADOR (admin/pages/noticias.html).
- *
- * Sem login válido, quem tenta abrir esta página é mandado para a tela de login.
- * A tela tem:
- *   - uma notícia em destaque (com texto completo e autor);
- *   - ao clicar em outra notícia, ela passa a ser a destaque;
- *   - botão "Arquivar" em cada card;
- *   - card "Adicionar nova notícia";
- *   - botões "Rascunhos" e "Arquivados" para trocar a listagem.
- */
+
 (function () {
-    // 1 notícia em destaque + 5 cards. A 6ª posição da grade é o card "Adicionar".
+    
     const LIMITE = 6;
 
     const TITULOS_MODAL = { rascunho: 'Rascunhos', arquivada: 'Arquivados' };
@@ -28,7 +18,7 @@
     const modalItens = document.getElementById('modal-itens');
     const modalVazio = document.getElementById('modal-vazio');
     const modalBusca = document.getElementById('modal-busca');
-    const MIN_ITENS_PARA_BUSCA = 6; // a busca só aparece quando a lista é grande
+    const MIN_ITENS_PARA_BUSCA = 6; 
     let listaModal = [];
     let textoVazioModal = '';
 
@@ -36,14 +26,14 @@
     let totalPaginas = 1;
     let itens = [];
     let destaqueId = null;
-    // ?destaque=ID na URL: abre a página já com essa notícia em destaque (só na primeira carga)
+  
     let destaqueInicial = Number(new URLSearchParams(window.location.search).get('destaque')) || null;
-    let pedidoDestaque = 0; // descarta respostas antigas se o admin clicar rápido em várias notícias
-    const detalhes = new Map(); // id -> notícia completa (texto + imagens)
-    const nomesAdmin = new Map(); // id do administrador -> nome (para mostrar o "Autor")
-    const miniaturas = new Map(); // id da notícia -> endereço da miniatura
+    let pedidoDestaque = 0; 
+    const detalhes = new Map(); 
+    const nomesAdmin = new Map(); 
+    const miniaturas = new Map(); 
 
-    /* ---------- utilitários ---------- */
+
 
     function criar(tag, classe, texto) {
         const el = document.createElement(tag);
@@ -56,7 +46,7 @@
         return nomesAdmin.get(noticia.autor_id) || '—';
     }
 
-    // O texto da notícia é salvo com quebras de linha; cada linha vira um parágrafo.
+
     function paragrafos(texto) {
         return String(texto || '')
             .split(/\n+/)
@@ -65,13 +55,12 @@
             .map(linha => criar('p', '', linha));
     }
 
-    /* ---------- login ---------- */
 
     function irParaLogin() {
         window.location.replace('/admin/login.html');
     }
 
-    // Só entra quem tem token de um administrador ativo (confere no servidor).
+
     async function exigirAdministrador() {
         if (!localStorage.getItem('token')) {
             irParaLogin();
@@ -79,14 +68,13 @@
         }
 
         try {
-            // Rota protegida que já existe: com token inválido ela responde 401.
-            // De quebra, traz os nomes dos administradores para mostrar o autor das notícias.
-            const administradores = await apiAdmin('/admin/administradores');
+            
+            const administradores = await apiRequest('/admin/administradores');
             (Array.isArray(administradores) ? administradores : [])
                 .forEach(adm => nomesAdmin.set(adm.id, adm.nome));
             return true;
         } catch (erro) {
-            // Token vencido ou administrador desativado.
+            
             localStorage.removeItem('token');
             localStorage.removeItem('administrador');
             irParaLogin();
@@ -94,14 +82,14 @@
         }
     }
 
-    /* ---------- destaque ---------- */
+  
 
     function montarDestaque(noticia) {
         const article = criar('article', 'destaque');
 
         const imagem = criar('div', 'destaque__imagem');
 
-        // A miniatura (ordem 0) é só do card; o destaque usa as imagens do banner.
+        
         const banners = (noticia.imagens || []).filter(img => img.legenda !== 'Miniatura');
         const fotos = banners.length ? banners : (noticia.imagens || []);
 
@@ -157,7 +145,7 @@
         try {
             let noticia = detalhes.get(destaqueId);
             if (!noticia) {
-                noticia = await apiAdmin(`/admin/noticias/${destaqueId}`);
+                noticia = await apiRequest(`/admin/noticias/${destaqueId}`);
                 detalhes.set(destaqueId, noticia);
             }
             if (pedido !== pedidoDestaque) return;
@@ -168,7 +156,7 @@
         }
     }
 
-    /* ---------- cards ---------- */
+    
 
     function criarBotaoAcao(rotulo, acao) {
         const botao = criar('button', '', rotulo);
@@ -177,8 +165,8 @@
         return botao;
     }
 
-    // Na tela principal só aparecem notícias publicadas: dá para editar ou arquivar.
-    // Rascunhos e arquivadas ficam nos popups e abrem na mesma tela de edição.
+    
+    
     function montarAcoes(noticia) {
         const acoes = criar('div', 'card__acoes');
 
@@ -203,7 +191,7 @@
 
         const corpo = criar('div', 'card__corpo');
 
-        // Botão de verdade dentro do título: dá para escolher a notícia pelo teclado também.
+       
         const titulo = criar('h2');
         const botaoTitulo = criar('button', 'card__titulo', noticia.titulo);
         botaoTitulo.type = 'button';
@@ -247,19 +235,19 @@
         listaContainer.replaceChildren(...cards);
     }
 
-    /* ---------- carregamento ---------- */
+   
 
-    // A listagem de notícias não traz imagem; busca as imagens e guarda a primeira de cada notícia
-    // (a API devolve ordenado por notícia e por "ordem", e a miniatura é a de ordem 0).
+
+   
     async function carregarMiniaturas() {
         try {
-            const imagens = await apiAdmin('/admin/noticia-imagem');
+            const imagens = await apiRequest('/admin/noticia-imagem');
             miniaturas.clear();
             imagens.forEach(img => {
                 if (!miniaturas.has(img.noticia_id)) miniaturas.set(img.noticia_id, img.arquivo_url);
             });
         } catch (erro) {
-            // Sem miniaturas os cards ficam só com o fundo cinza; o resto continua funcionando.
+            
         }
     }
 
@@ -269,7 +257,7 @@
         try {
             const consulta = new URLSearchParams({ status: 'publicada', pagina, limite: LIMITE });
             const [dados] = await Promise.all([
-                apiAdmin(`/admin/noticias?${consulta}`),
+                apiRequest(`/admin/noticias?${consulta}`),
                 carregarMiniaturas()
             ]);
 
@@ -291,7 +279,7 @@
         }
     }
 
-    /* ---------- ações ---------- */
+  
 
     function destacar(id) {
         if (id === destaqueId) return;
@@ -306,15 +294,15 @@
         mensagem.textContent = '';
 
         try {
-            // PUT que já existe: a API junta o que foi enviado com o que a notícia já tinha.
-            await apiAdmin(`/admin/noticias/${id}`, {
+            
+            await apiRequest(`/admin/noticias/${id}`, {
                 method: 'PUT',
                 body: { status }
             });
 
             detalhes.clear();
 
-            // Se era a única notícia da página, volta uma página para não ficar numa página vazia.
+            
             if (itens.length === 1 && pagina > 1) pagina--;
 
             await carregar();
@@ -346,12 +334,12 @@
             return;
         }
 
-        // Clique no título ou em qualquer parte do card: ele vira a notícia em destaque.
+        
         destacar(id);
     }
 
-    // Popup de Rascunhos / Arquivados
-    // "2026-12-03 14:20:00" -> "03/12" (com o ano quando não é o ano atual)
+    
+    
     function formatarData(texto) {
         const partes = String(texto || '').slice(0, 10).split('-');
         if (partes.length !== 3) return '';
@@ -367,7 +355,7 @@
         modalVazio.hidden = lista.length > 0;
         modalVazio.textContent = listaModal.length ? 'Nenhuma notícia encontrada.' : textoVazioModal;
 
-        // Cada item é um link para a tela de edição (o lápis indica isso).
+        
         modalItens.replaceChildren(...lista.map(noticia => {
             const li = criar('li');
             const link = criar('a', 'modal__item');
@@ -400,9 +388,9 @@
 
         try {
             const consulta = new URLSearchParams({ status, pagina: 1, limite: 50 });
-            const dados = await apiAdmin(`/admin/noticias?${consulta}`);
+            const dados = await apiRequest(`/admin/noticias?${consulta}`);
 
-            // A API ordena por data de publicação (rascunhos não têm); aqui vai do mais recente para o mais antigo.
+            
             listaModal = (dados.itens || []).slice().sort((a, b) =>
                 String(b.atualizado_em).localeCompare(String(a.atualizado_em)) || b.id - a.id);
 
@@ -424,7 +412,7 @@
 
         document.querySelector('.modal__fechar').addEventListener('click', () => modal.close());
         modal.addEventListener('click', evento => {
-            if (evento.target === modal) modal.close(); // clique no fundo escuro
+            if (evento.target === modal) modal.close(); 
         });
 
         botaoAnterior.addEventListener('click', () => {

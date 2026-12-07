@@ -14,8 +14,7 @@ O backend (`src/`) **não foi alterado**: o admin usa só rotas que já existem.
 | `pages/agenda.html` + `js/agenda-admin.js` + `css/agenda-admin.css` | Agenda do admin (usa o calendário de `css/pages/nossa-agenda.css`): só eventos; botão **Editar** liga o modo edição (lápis e arquivar em cada evento); **Adicionar novo** abre o formulário já no dia selecionado |
 | `pages/novo-evento.html` e `pages/editar-evento.html` + `js/evento-form.js` | Formulário de evento (mesmo script nas duas telas; editar usa `?id=`). Ao salvar volta para a agenda no dia do evento |
 | `pages/noticia-publicada.html` + `js/noticia-publicada.js` + `css/noticia-publicada.css` | Tela "Notícia publicada com sucesso!" |
-| `js/api-admin.js` | `apiAdmin()`: igual ao `apiRequest()`, mas envia o token do administrador |
-| `js/menu-admin.js` + `css/menu-admin.css` | Ícone de usuário com o botão "Sair" no cabeçalho |
+
 
 ## Rotas da API usadas
 

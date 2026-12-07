@@ -12,7 +12,7 @@
   <!-- Base do site + calendário da página pública + estilos só do admin -->
   <link rel="stylesheet" href="../../css/global.css">
   <link rel="stylesheet" href="../../css/pages/nossa-agenda.css">
-  <link rel="stylesheet" href="../css/menu-admin.css">
+  
   <link rel="stylesheet" href="../css/agenda-admin.css">
 </head>
 
@@ -21,13 +21,10 @@
 
     <main class="conteudo">
         <h1>Nossa Agenda</h1>
-
         <div class="agenda-barra">
-            <button id="botao-editar" class="botao-editar" type="button" aria-pressed="false">
-                <span id="botao-editar-texto">Editar</span>
-                <span id="botao-editar-icone" class="material-symbols-outlined" aria-hidden="true">edit</span>
-            </button>
+            <button type="button" class="botao-admin botao-admin--pequeno" id="botao-arquivados">Arquivados</button>
         </div>
+
 
         <div class="agenda">
             <section class="calendario" aria-label="Calendário">
@@ -87,12 +84,22 @@
         </div>
     </dialog>
 
+    <dialog id="modal-lista" class="modal" aria-labelledby="modal-titulo">
+        <div class="modal__cabecalho">
+            <h2 id="modal-titulo">Eventos arquivados</h2>
+            <button type="button" class="modal__fechar" aria-label="Fechar">
+                <span class="material-symbols-outlined" aria-hidden="true">close</span>
+            </button>
+        </div>
+        <input type="search" id="modal-busca" class="modal__busca" placeholder="Buscar pelo título" aria-label="Buscar pelo título" autocomplete="off" hidden>
+        <ul id="modal-itens" class="modal__lista"></ul>
+        <p id="modal-vazio" class="modal__vazio" hidden></p>
+    </dialog>
     <div id="layout-rodape"></div>
 
     <script src="../../js/api.js"></script>
-    <script src="../js/api-admin.js"></script>
-    <script src="../../js/layout.js"></script>
-    <script src="../js/menu-admin.js"></script>
+
+    <script src="/admin/js/layout-admin.js"></script>
     <script src="../js/agenda-admin.js"></script>
 </body>
 

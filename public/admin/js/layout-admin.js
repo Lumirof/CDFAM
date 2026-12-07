@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!token || !administradorSalvo) {
         localStorage.removeItem('token');
         localStorage.removeItem('administrador');
-        window.location.href = './login.html';
+        window.location.href = 'admin/login.html';
         return;
     }
 
@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (erro) {
         localStorage.removeItem('token');
         localStorage.removeItem('administrador');
-        window.location.href = './login.html';
+        window.location.href = 'admin/login.html';
         return;
     }
 
@@ -48,15 +48,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
 
                 <nav class="menu" aria-label="Principal">
-                    <a href="../../pages/noticias.html">Notícias</a>
+                    <a href="/admin/pages/noticias.html">Notícias</a>
 
                     <a href="../../pages/solicitacao-atividades.html">
                         Solicitações e Atividades
                     </a>
 
-                    <a href="../../pages/servicos.html">Serviços</a>
+                    <a href="/admin/pages/servicos.html">Serviços</a>
 
-                    <a href="../../pages/nossa-agenda.html">Nossa Agenda</a>
+                    <a href="/admin/pages/agenda.html">Nossa Agenda</a>
                 </nav>
             </header>
         `;
