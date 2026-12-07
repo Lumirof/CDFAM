@@ -1,20 +1,3 @@
-
-const CHAVE_TOKEN = 'token';
-
-
-function apiAdmin(endpoint, options = {}) {
-    const token = localStorage.getItem(CHAVE_TOKEN);
-
-    return apiRequest(endpoint, {
-        ...options,
-        headers: {
-            ...options.headers,
-            ...(token ? { Authorization: `Bearer ${token}` } : {})
-        }
-    });
-}
-
-
 const listaEstagios = document.getElementById('lista-estagios');
 const ROTA = '/admin/atividades-estagio';
 const LIMITE_LINHA = 250;
@@ -35,7 +18,7 @@ let atividades = [];
 
 async function carregarEstagios() {
     try {
-        const todas = await apiAdmin(ROTA);
+        const todas = await apiRequest(ROTA);
         
         atividades = todas.filter(a => a.ativa !== false && a.ativa !== 0);
         desenhar();
@@ -251,7 +234,7 @@ function renderEdicao(corpo, bloco, modalidade, itens) {
             
             for (const grupo of removidos) {
                 for (const l of grupo.linhas) {
-                    await apiAdmin(`${ROTA}/${l.id}`, { method: 'DELETE' });
+                    await apiRequest(`${ROTA}/${l.id}`, { method: 'DELETE' });
                 }
             }
 
@@ -269,19 +252,19 @@ function renderEdicao(corpo, bloco, modalidade, itens) {
                     const antiga = antigas[j];
 
                     if (!antiga) {
-                        await apiAdmin(ROTA, { method: 'POST', body: dados });
+                        await apiRequest(ROTA, { method: 'POST', body: dados });
                     } else if (
                         antiga.curso !== dados.curso ||
                         antiga.descricao !== dados.descricao ||
                         Number(antiga.ordem) !== dados.ordem
                     ) {
-                        await apiAdmin(`${ROTA}/${antiga.id}`, { method: 'PUT', body: dados });
+                        await apiRequest(`${ROTA}/${antiga.id}`, { method: 'PUT', body: dados });
                     }
                 }
 
                 
                 for (const sobra of antigas.slice(c.linhas.length)) {
-                    await apiAdmin(`${ROTA}/${sobra.id}`, { method: 'DELETE' });
+                    await apiRequest(`${ROTA}/${sobra.id}`, { method: 'DELETE' });
                 }
             }
 
@@ -315,7 +298,7 @@ function renderEdicao(corpo, bloco, modalidade, itens) {
     }
     document.addEventListener('click', cancelarAoClicarFora);
 
-    
+
     return () => document.removeEventListener('click', cancelarAoClicarFora);
 }
 

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,31 +8,47 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
-  
-  <link rel="stylesheet" href="/css/global.css">
- 
-  <link rel="stylesheet" href="/admin/css/noticias-admin.css">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../css/noticias-admin.css">
 </head>
+
 <body>
   <div id="layout-cabecalho"></div>
   <main class="conteudo editor-main">
     <h1>Adicionar notícia</h1>
     <form id="form-noticia" class="form-noticia">
-      <div class="campo-form"><label for="miniatura">Miniatura da notícia (opcional)</label><input id="miniatura" name="miniatura" maxlength="500" placeholder="https://... ou /assets/minha-foto.jpg"><small>Endereço da imagem: uma URL (https://...) ou um caminho do site começando com "/".</small></div>
-      <div class="campo-form"><label for="titulo">Título</label><input id="titulo" name="titulo" maxlength="250" required placeholder="Título da notícia"></div>
-      <div class="campo-form"><label for="resumo">Resumo</label><input id="resumo" name="resumo" maxlength="400" placeholder="Resumo da notícia"></div>
-      <div class="campo-form"><label for="categoria_id">Categoria</label><select id="categoria_id" name="categoria_id"><option value="">Carregando categorias...</option></select></div>
-      <div class="campo-form"><label for="autor">Autor</label><input id="autor" value="Administrador conectado" disabled></div>
-      <div class="campo-form"><label for="conteudo">Banner da notícia / conteúdo</label><textarea id="conteudo" name="conteudo" rows="6" placeholder="Conteúdo da notícia"></textarea></div>
-      <div class="campo-form"><label for="banners">Imagens do banner (opcional)</label><textarea id="banners" name="banners" rows="3" placeholder="Uma imagem por linha: https://... ou /assets/foto.jpg"></textarea><small>Até 8 imagens, uma por linha.</small></div>
+      <div class="campo-form"><label for="miniatura">Miniatura da notícia (opcional)</label><input id="miniatura"
+          name="miniatura" maxlength="500" placeholder="https://... ou /assets/minha-foto.jpg"><small>Endereço da
+          imagem: uma URL (https://...) ou um caminho do site começando com "/".</small></div>
+      <div class="campo-form"><label for="titulo">Título</label><input id="titulo" name="titulo" maxlength="250"
+          required placeholder="Título da notícia"></div>
+      <div class="campo-form"><label for="resumo">Resumo</label><input id="resumo" name="resumo" maxlength="400"
+          placeholder="Resumo da notícia"></div>
+      <div class="campo-form"><label for="categoria_id">Categoria</label><select id="categoria_id" name="categoria_id">
+          <option value="">Carregando categorias...</option>
+        </select></div>
+      <div class="campo-form"><label for="autor">Autor</label><input id="autor" value="Administrador conectado"
+          disabled></div>
+      <div class="campo-form"><label for="conteudo">Banner da notícia / conteúdo</label><textarea id="conteudo"
+          name="conteudo" rows="6" placeholder="Conteúdo da notícia"></textarea></div>
+      <div class="campo-form"><label for="banners">Imagens do banner (opcional)</label><textarea id="banners"
+          name="banners" rows="3"
+          placeholder="Uma imagem por linha: https://... ou /assets/foto.jpg"></textarea><small>Até 8 imagens, uma por
+          linha.</small></div>
       <p id="mensagem-form" class="mensagem" role="status"></p>
-      <div class="acoes-form"><a class="botao-secundario" href="/admin/pages/noticias.html">Cancelar</a><button class="botao-secundario" type="submit" data-status="rascunho">Rascunho</button><button class="botao-primario" type="submit" data-status="publicada">Publicar</button></div>
+      <div class="acoes-form"><a class="botao-secundario" href="../pages/noticias.html">Cancelar</a><button
+          class="botao-secundario" type="submit" data-status="rascunho">Rascunho</button><button class="botao-primario"
+          type="submit" data-status="publicada">Publicar</button></div>
     </form>
   </main>
-  <script src="/js/api.js"></script>
-  <script src="/admin/js/layout-admin.js"></script>
- 
-  <script src="/admin/js/noticia-form.js"></script>
+
+  <div id="layout-rodape"></div>
+  
+  <script src="../../js/api.js"></script>
+  <script src="../js/layout-admin.js"></script>
+  <script src="../js/noticia-form.js"></script>
 </body>
+
 </html>
